@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light dark} body{margin:0} [hidden]{display:none!important} img{max-width:100%}</style>
+<title>Borko Arsović Life Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Borko Arsović, senior full-stack engineer (Java, Spring Boot, Angular, AWS). Walk through his life and career as a game, from Novi Sad to underwater fintech projects.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Borko Arsović Life Map">
+<meta property="og:description" content="Senior full-stack engineer. Walk through my life and career as a game, or skip straight to the CV.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1a1a3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a1a3a'/%3E%3Crect x='6' y='6' width='20' height='20' fill='%23ffd23f'/%3E%3Ctext x='16' y='23' font-family='monospace' font-weight='700' font-size='18' text-anchor='middle' fill='%231a1a3a'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Fredoka:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Nunito:wght@400;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@500;700&family=VT323&display=swap">
+<style>
+/* Layout: header with switches (style, character, language), a clickable timeline for the current
+   level (life on land, career underwater), one animated stage, and a card with the story, tech tags
+   and the skip choices. */
+:root{
+  --bg:#f4f6f9; --fg:#14202e; --muted:#566678; --card:#ffffff; --line:#d3dce6;
+  --accent:#ff6b4a; --accent2:#2f7df6; --on:#14202e;
+  --obj:#cdd8e4; --sky:#e4eefb; --ground:#bcd2c1; --char:#14202e; --skin:#efc3a0; --hair:#3a2a20;
+  --sea1:#7fd0f5; --sea2:#2a6fb8; --sand:#e6d6a3;
+  --font-b:'Inter',system-ui,sans-serif; --font-d:'Space Grotesk','Inter',system-ui,sans-serif;
+  --radius:14px; --bw:1px; --fs:1rem; --h2:1.9rem; --shadow:0 8px 28px rgba(20,32,46,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1620; --fg:#e8eef5; --muted:#93a3b5; --card:#172230; --line:#263548;
+    --accent:#ff8466; --accent2:#5b9bff; --on:#10161f;
+    --obj:#2b3b50; --sky:#14233a; --ground:#1d3a2f; --char:#e8eef5; --skin:#efc3a0; --hair:#3a2a20;
+    --sea1:#1f6aa0; --sea2:#0a2a55; --sand:#7d7350;
+    --shadow:0 8px 28px rgba(0,0,0,.35); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1620; --fg:#e8eef5; --muted:#93a3b5; --card:#172230; --line:#263548;
+  --accent:#ff8466; --accent2:#5b9bff; --on:#10161f;
+  --obj:#2b3b50; --sky:#14233a; --ground:#1d3a2f; --char:#e8eef5; --skin:#efc3a0; --hair:#3a2a20;
+  --sea1:#1f6aa0; --sea2:#0a2a55; --sand:#7d7350;
+  --shadow:0 8px 28px rgba(0,0,0,.35); color-scheme:dark;
+}
+/* The other four looks are committed styles, so each one sets every token itself. */
+:root[data-style="pixel"]{
+  --bg:#1b1b3a; --fg:#f4f1de; --muted:#b9b5d6; --card:#2a2a5a; --line:#5a57a8;
+  --accent:#ffd23f; --accent2:#3bceac; --on:#1b1b3a;
+  --obj:#6d5dfc; --sky:#2d2a6e; --ground:#2e8b57; --char:#f4f1de; --skin:#ffcc99; --hair:#3b2a20;
+  --sea1:#3a7bd5; --sea2:#1b2f86; --sand:#c9a15a;
+  --font-b:'VT323',ui-monospace,monospace; --font-d:'Press Start 2P',ui-monospace,monospace;
+  --radius:0px; --bw:3px; --fs:1.3rem; --h2:1.05rem; --shadow:6px 6px 0 #0d0d24; color-scheme:dark;
+}
+:root[data-style="noir"]{
+  --bg:#0b0f1a; --fg:#e9e6dd; --muted:#8d93a6; --card:#131929; --line:#26304a;
+  --accent:#f0b35a; --accent2:#8a94ff; --on:#0b0f1a;
+  --obj:#1f2848; --sky:#0e1426; --ground:#111a2e; --char:#e9e6dd; --skin:#e0b99a; --hair:#1a1410;
+  --sea1:#16365f; --sea2:#050a1a; --sand:#2e2a24;
+  --font-b:'Inter',system-ui,sans-serif; --font-d:'Fraunces',Georgia,serif;
+  --radius:10px; --bw:1px; --fs:1rem; --h2:2.3rem; --shadow:0 18px 50px rgba(0,0,0,.55); color-scheme:dark;
+}
+:root[data-style="blueprint"]{
+  --bg:#0a2140; --fg:#e8f1ff; --muted:#8fb2dd; --card:#0f2f58; --line:#2d5c94;
+  --accent:#6fd8ff; --accent2:#ffd98a; --on:#06203d;
+  --obj:#1d4c80; --sky:#0c2a50; --ground:#0a2547; --char:#e8f1ff; --skin:#cfe2ff; --hair:#0a2140;
+  --sea1:#14508a; --sea2:#06203f; --sand:#0d3865;
+  --font-b:'IBM Plex Mono',ui-monospace,monospace; --font-d:'Space Grotesk','Inter',sans-serif;
+  --radius:4px; --bw:1px; --fs:.95rem; --h2:1.8rem; --shadow:none; color-scheme:dark;
+}
+:root[data-style="sunrise"]{
+  --bg:#fff3f6; --fg:#2b2144; --muted:#6f6490; --card:#ffffff; --line:#f1cfdc;
+  --accent:#ff5d8f; --accent2:#6c5ce7; --on:#2b2144;
+  --obj:#f6d7ff; --sky:#ffd9a8; --sky2:#ffb3d1; --ground:#ffa987; --char:#2b2144; --skin:#efc3a0; --hair:#3a2a20;
+  --sea1:#8be0ee; --sea2:#5f8fe6; --sand:#ffd7a0;
+  --font-b:'Nunito',system-ui,sans-serif; --font-d:'Fredoka','Nunito',sans-serif;
+  --radius:22px; --bw:2px; --fs:1.02rem; --h2:2rem; --shadow:0 12px 34px rgba(255,93,143,.18); color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{font-size:16px}
+body{
+  margin:0; background:var(--bg); color:var(--fg); font-family:var(--font-b); font-size:var(--fs); line-height:1.5;
+  padding-block:20px 40px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap{max-width:980px; margin:0 auto; display:flex; flex-direction:column; gap:18px}
+button{font:inherit; color:inherit; cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent2); outline-offset:2px}
+
+/* header */
+.top{display:flex; flex-wrap:wrap; gap:14px 24px; align-items:flex-end; justify-content:space-between}
+.brand{min-width:0}
+.brand b{display:block; font-family:var(--font-d); font-size:1.25rem; letter-spacing:.01em}
+[data-style="pixel"] .brand b{font-size:.9rem}
+.brand span{color:var(--muted)}
+.ctrls{display:none}
+.yrb{color:var(--accent); font-size:1.15em}
+.grp{display:flex; flex-direction:column; gap:4px; min-width:0}
+.grp small{font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+[data-style="pixel"] .grp small{font-size:1rem}
+.seg{display:inline-flex; flex-wrap:wrap; border:var(--bw) solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--card)}
+.seg button{border:0; background:transparent; padding:7px 12px; color:var(--muted)}
+.seg button+button{border-left:var(--bw) solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent); color:var(--on); font-weight:600}
+
+/* journey map */
+.world{border:var(--bw) solid var(--line); border-radius:var(--radius); overflow-x:auto; overflow-y:hidden; background:var(--sky); box-shadow:var(--shadow); scrollbar-width:thin}
+.world svg{display:block}
+.wsky{fill:url(#sg2)}
+.mount{fill:color-mix(in srgb, var(--fg) 14%, var(--sky))}
+.hill2{fill:color-mix(in srgb, var(--ground) 50%, var(--sky))}
+.terr{fill:var(--ground)}
+.wave{fill:none; stroke:#fff; stroke-opacity:.8; stroke-width:2.5}
+.trail{fill:none; stroke:var(--fg); stroke-opacity:.4; stroke-width:3; stroke-dasharray:2 8; stroke-linecap:round}
+.trail.sea{stroke:#fff; stroke-opacity:.7}
+.trail.done{stroke:var(--accent); stroke-opacity:1; stroke-dasharray:none; stroke-width:5}
+.wn{cursor:pointer; outline:none}
+.wn .wc,.wn .wd{fill:var(--card); stroke:var(--line); stroke-width:3}
+.wn:hover .wc,.wn:hover .wd{stroke:var(--accent)}
+.wn:focus-visible .wc,.wn:focus-visible .wd{stroke:var(--accent2); stroke-width:4}
+.wn.done .wc,.wn.done .wd{fill:var(--accent); stroke:var(--accent)}
+.wn.on .wc,.wn.on .wd{fill:var(--card); stroke:var(--accent); stroke-width:4}
+.wpole{stroke:var(--fg); stroke-width:3; stroke-linecap:round}
+.wflag{fill:var(--accent)}
+.wt,.wl{font-family:var(--font-b); font-size:14px; font-weight:600; text-anchor:middle; pointer-events:none}
+.wt{fill:var(--fg)}
+.wl{fill:#fff; paint-order:stroke; stroke:rgba(5,20,45,.6); stroke-width:3px; stroke-linejoin:round}
+.wy{font-size:11px; font-weight:500}
+[data-style="pixel"] .world svg *{shape-rendering:crispEdges}
+[data-style="pixel"] .wt,[data-style="pixel"] .wl{font-size:18px}
+[data-style="blueprint"] .wsky{fill:transparent}
+
+/* game mode */
+body[data-mode="game"] .stage,body[data-mode="game"] .world{display:none}
+body:not([data-mode="game"]) .game{display:none}
+.game{position:relative; border:var(--bw) solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--sky); box-shadow:var(--shadow)}
+.game canvas{display:block; width:100%; aspect-ratio:16/10; height:auto; touch-action:none; outline:none}
+
+.snd{position:absolute; right:10px; top:10px; width:40px; height:40px; border:var(--bw) solid var(--line); background:var(--card); border-radius:var(--radius); opacity:.9; font-size:1.1rem; padding:0}
+.dpad{position:absolute; left:12px; bottom:12px; display:none; grid-template-columns:repeat(3,46px); grid-template-rows:repeat(2,46px); gap:4px}
+.dpad button{border:var(--bw) solid var(--line); background:var(--card); border-radius:var(--radius); opacity:.6; font-size:1rem; padding:0; touch-action:none}
+.dpad [data-d="u"]{grid-column:2; grid-row:1} .dpad [data-d="l"]{grid-column:1; grid-row:2} .dpad [data-d="d"]{grid-column:2; grid-row:2} .dpad [data-d="r"]{grid-column:3; grid-row:2}
+@media (pointer:coarse){.dpad{display:grid}}
+
+/* stage */
+.stage{position:relative; border:var(--bw) solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--sky); box-shadow:var(--shadow)}
+.stage svg{display:block; width:100%; height:auto}
+svg:not(.sea) .water{display:none}
+svg.sea .land{display:none}
+.sky{fill:url(#sg)} .gnd{fill:var(--ground)} .sand{fill:var(--sand)} .wtr{fill:var(--sea1)}
+.o{fill:var(--obj)} .a{fill:var(--accent)} .b{fill:var(--accent2)} .w{fill:var(--card)}
+.ln{stroke:var(--fg); stroke-width:3; stroke-linecap:round; stroke-linejoin:round}
+.nf{fill:none}
+.t{fill:var(--fg); font-family:var(--font-b); font-weight:600}
+svg.sea .tf{fill:#fff; paint-order:stroke; stroke:rgba(5,20,45,.55); stroke-width:3px; stroke-linejoin:round}
+/* character parts */
+.sk{fill:var(--skin)} .hr{fill:var(--hair)} .sh{fill:var(--shirt, var(--accent))} .pt{fill:var(--pants, var(--accent2))}
+.shoe{fill:#1c1c22} .fgf{fill:var(--fg)} .wh{fill:#fff} .dk{fill:#14202e} .eye{fill:#5f8f55}
+.nz{fill:none; stroke:#b9805a; stroke-width:1.6; stroke-linecap:round; opacity:.75}
+.helm{fill:#1b1b1f} .shade{fill:#101014} .lt{fill:var(--obj); stroke:var(--fg); stroke-width:1.5}
+.tank{fill:#98a4b6; stroke:#1b2433; stroke-width:1.5} .fin{fill:#ffd23f; stroke:#1b2433; stroke-width:1.2}
+.mask{fill:#bfe8ff; fill-opacity:.45; stroke:#0b1a2b; stroke-width:2.6}
+.weed{fill:none; stroke:#3fae7c; stroke-width:6; stroke-linecap:round}
+.scene.in{animation:fade .7s ease both}
+svg.sea .water{animation:fadeonly .8s ease both}
+@keyframes fade{from{opacity:0; transform:translateX(24px)}to{opacity:1; transform:none}}
+@keyframes fadeonly{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{transform:translateY(0); opacity:.85}to{transform:translateY(-240px); opacity:0}}
+@keyframes swimx{from{transform:translate(-50px,var(--fy))}to{transform:translate(850px,var(--fy))}}
+@keyframes drop{from{transform:translate(0,0); opacity:1}to{transform:translate(var(--dx),var(--dy)); opacity:0}}
+.bub{fill:none; stroke:#fff; stroke-width:2; opacity:.8; animation:rise 6s linear infinite}
+.fish{animation:swimx 24s linear infinite}
+.drop{fill:#fff; stroke:var(--sea1); stroke-width:1.5; animation:drop .85s ease-out forwards}
+.stars,.clouds,.sun{display:none}
+[data-style="flat"] .sun,[data-style="sunrise"] .sun,:root:not([data-style]) .sun{display:block}
+[data-style="noir"] .stars{display:block}
+[data-style="pixel"] .clouds{display:block}
+[data-style="pixel"] .stage svg *{shape-rendering:crispEdges}
+[data-style="pixel"] .scene.in{animation-timing-function:steps(6)}
+[data-style="noir"] .scene .a,[data-style="noir"] .scene .b{filter:drop-shadow(0 0 7px color-mix(in srgb, var(--accent) 60%, transparent))}
+[data-style="pixel"] .stage::after{content:""; position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 2px, transparent 2px 4px)}
+[data-style="noir"] .ln,[data-style="blueprint"] .ln{stroke-width:2}
+[data-style="blueprint"] .stage{background-image:linear-gradient(rgba(143,178,221,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(143,178,221,.18) 1px,transparent 1px); background-size:24px 24px}
+[data-style="blueprint"] .sky{fill:transparent}
+[data-style="sunrise"] .sun circle{fill:#fff7c2; opacity:1}
+
+/* card */
+.card{border:var(--bw) solid var(--line); border-radius:var(--radius); background:var(--card); padding:22px; display:flex; flex-direction:column; gap:12px; box-shadow:var(--shadow)}
+.kicker{font-size:.8rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted)}
+[data-style="pixel"] .kicker{font-size:1.05rem}
+.card h2{margin:0; font-family:var(--font-d); font-size:var(--h2); line-height:1.15; text-wrap:balance}
+.meta{margin:0; color:var(--accent2); font-weight:600}
+.card p{margin:0; max-width:65ch; font-size:1.05em}
+.det{margin:0; padding-left:1.1rem; display:flex; flex-direction:column; gap:5px; max-width:68ch}
+.det li::marker{color:var(--accent)}
+.tags{display:flex; flex-wrap:wrap; gap:6px}
+.tag{border:var(--bw) solid var(--line); border-radius:999px; padding:1px 10px; font-size:.78rem; color:var(--muted)}
+[data-style="pixel"] .tag{border-radius:0; font-size:1rem}
+.sel{user-select:all; word-break:break-word}
+.acts{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px}
+.btn{border:var(--bw) solid var(--line); background:transparent; border-radius:var(--radius); padding:10px 16px; text-decoration:none; color:var(--fg); display:inline-flex; align-items:center; gap:8px}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent); border-color:var(--accent); color:var(--on); font-weight:600}
+[data-style="pixel"] .btn{box-shadow:4px 4px 0 #0d0d24}
+[data-style="pixel"] .btn:active{transform:translate(2px,2px); box-shadow:2px 2px 0 #0d0d24}
+.hint{color:var(--muted); font-size:.85rem}
+[data-style="pixel"] .hint{font-size:1rem}
+@media (max-width:560px){ .card{padding:16px} .card h2{font-size:calc(var(--h2) * .82)} .btn{flex:1 1 100%; justify-content:center} }
+@media (prefers-reduced-motion: reduce){ .scene.in,svg.sea .water{animation:none} .bub,.fish{animation:none} }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><b>Borko Arsović</b><span id="role"></span></div>
+    <div class="ctrls" id="ctrls"></div>
+  </header>
+  <section class="game" id="game" aria-label="Walk-around map"><canvas id="cv" tabindex="0" aria-label="Map you can walk around"></canvas><button class="snd" id="snd" type="button" aria-label="Sound on/off"></button><div class="dpad" aria-hidden="true"><button type="button" data-d="u">▲</button><button type="button" data-d="l">◀</button><button type="button" data-d="r">▶</button><button type="button" data-d="d">▼</button></div></section>
+  <section class="world" id="world" aria-label="Journey map"></section>
+  <section class="stage"><svg id="svg" viewBox="0 0 800 320" role="img" aria-label="Animated scene"></svg></section>
+  <section class="card" id="card" aria-live="polite"></section>
+  <div class="hint" id="hint"></div>
+</div>
+
+<script>
+// ---------- CONTENT: edit freely. Stages without `d` (details) are still waiting for your stories. ----------
+var LINKS = { github:'https://github.com/Booorkoo', linkedin:'https://www.linkedin.com/in/borko-arsovic', email:'borkoars@gmail.com', cv:'BorkoArsovicCv.pdf' };
+
+// Level 1: life on land. `scale` is body height, so he grows up to the end of high school.
+var MAIN = [
+ { id:'birth', yr:'1992', fit:'baby', scale:.24, stand:{x:505,y:212}, short:{en:'Birth',sr:'Rođenje'}, t:{en:'Hello, world',sr:'Zdravo, svete'},
+   p:{en:'Day one. No code yet, just curiosity and a lot of questions.',sr:'Prvi dan. Još bez koda, samo radoznalost i mnogo pitanja.'},
+   d:{en:['Home base today: Novi Sad, Serbia'],sr:['Danas je moja baza Novi Sad, Srbija']} },
+ { id:'kindergarten', yr:'1993', fit:'kid', scale:.4, short:{en:'Kindergarten',sr:'Vrtić'}, t:{en:'Kindergarten',sr:'Vrtić'},
+   p:{en:'Building towers out of blocks. Years later I would write software used by about 20 kindergartens.',sr:'Pravio sam kule od kockica. Godinama kasnije pisao sam softver koji koristi oko 20 vrtića.'} },
+ { id:'primary', yr:'1999', fit:'student', scale:.62, short:{en:'Primary',sr:'Osnovna'}, t:{en:'Primary school',sr:'Osnovna škola'},
+   p:{en:'Where curiosity met homework.',sr:'Gde se radoznalost srela sa domaćim zadatkom.'} },
+ { id:'high', yr:'2007', fit:'student', scale:1, short:{en:'High school',sr:'Srednja'}, t:{en:'High school',sr:'Srednja škola'},
+   p:{en:'Getting serious about how things work, and finally grown up.',sr:'Ozbiljno zanimanje za to kako stvari rade, i konačno odrastanje.'} },
+ { id:'uni', yr:'2011', fit:'student', scale:1, short:{en:'University',sr:'Fakultet'}, t:{en:'University',sr:'Fakultet'},
+   p:{en:'Computer Engineering, where programming turned into a craft.',sr:'Računarstvo, gde je programiranje postalo zanat.'},
+   d:{en:["Bachelor's degree in Computer Engineering",'Faculty of Technical Sciences, University of Novi Sad'],
+      sr:['Osnovne studije: Computer Engineering (računarsko inženjerstvo)','Fakultet tehničkih nauka, Univerzitet u Novom Sadu']} },
+ { id:'career', yr:'2017', fit:'casual', scale:1, dive:true, short:{en:'Career ▾',sr:'Karijera ▾'}, t:{en:'Career',sr:'Karijera'},
+   p:{en:"9+ years across fintech, insurance and the public sector. The details are underwater, so I'm diving in.",sr:'Preko 9 godina u fintech-u, osiguranju i javnom sektoru. Detalji su pod vodom, pa zaranjam.'} },
+ { id:'poof', yr:'2026', fit:'casual', scale:1, side:true, short:{en:'Poof',sr:'Poof'}, t:{en:'Poof',sr:'Poof'},
+   role:{en:'Side project',sr:'Lični projekat'}, when:{en:'2026 · poofed.app',sr:'2026 · poofed.app'},
+   p:{en:'An AI-powered Jira ticket generator, built as a Chrome extension.',sr:'Generator Jira tiketa pomoću AI, napravljen kao Chrome ekstenzija.'},
+   d:{en:['Built a Chrome extension using Claude AI to generate structured Jira tickets from selected text','Implemented a freemium model via Lemon Squeezy with webhook-based licence validation','Deployed the backend with Spring Boot, producing full ADF-formatted Jira ticket output'],
+      sr:['Napravio Chrome ekstenziju koja pomoću Claude AI generiše strukturirane Jira tikete iz selektovanog teksta','Implementirao freemium model preko Lemon Squeezy-ja sa validacijom licenci putem webhook-ova','Postavio backend u Spring Boot-u koji generiše kompletne Jira tikete u ADF formatu']},
+   tech:['TypeScript','Chrome Extensions API','Claude AI','Lemon Squeezy','Node.js'] },
+ { id:'sport', fit:'kit', scale:1, side:true, short:{en:'Hobbies',sr:'Hobi'}, t:{en:'Hobbies',sr:'Hobi'},
+   p:{en:'Off the keyboard, cycling, squash and padel keep my head clear.',sr:'Van tastature, biciklizam, skvoš i padel mi održavaju bistru glavu.'},
+   d:{en:['Cycling on Zwift and on real roads, logged on Strava','Squash','Padel'],
+      sr:['Biciklizam na Zwift-u i na pravim putevima, beleženo na Strava-i','Skvoš','Padel']} },
+ { id:'summary', fit:'casual', scale:1, short:{en:'Summary',sr:'Rezime'}, t:{en:'The short version',sr:'Ukratko'},
+   p:{en:'Senior software engineer with 9+ years of experience building Java and Angular systems for fintech, insurance and public-sector clients. At QCerris I led a team of seven on an investment fund management platform, owning backend architecture, multi-tenant data design and API security, with AI tooling in everyday development. In December 2026 I start a new chapter at ready2Wash.',sr:'Senior software engineer sa preko 9 godina iskustva u pravljenju Java i Angular sistema za fintech, osiguranje i javni sektor. U QCerris-u sam vodio tim od sedam ljudi na platformi za upravljanje investicionim fondovima: backend arhitektura, multi-tenant dizajn podataka i bezbednost API-ja, uz AI alate u svakodnevnom razvoju. U decembru 2026. počinjem novo poglavlje u ready2Wash-u.'},
+   d:{en:['9+ years of Java and Angular','Six companies and one side project','Led a team of seven at QCerris, over 5,000 tenant databases','Serbian (native), English (B2, professional)','Based in Novi Sad, open to clients anywhere'],
+      sr:['Preko 9 godina Jave i Angulara','Šest kompanija i jedan lični projekat','Vodio tim od sedam u QCerris-u, preko 5.000 tenant baza','Srpski (maternji), engleski (B2, profesionalni)','Novi Sad, otvoren za klijente odasvud']},
+   tech:['Java','Spring Boot','Angular','PostgreSQL','AWS','Claude Code'] },
+ { id:'contact', fit:'casual', scale:1, contact:true, short:{en:'Contact',sr:'Kontakt'}, t:{en:"Let's work together",sr:'Hajde da radimo zajedno'},
+   p:{en:'Say hello.',sr:'Javi se.'} }
+];
+
+// Level 2: the career, underwater.
+var SEA = [
+ { id:'synechron', yr:'2017–2020', short:{en:'Synechron',sr:'Synechron'}, t:{en:'Synechron',sr:'Synechron'},
+   role:{en:'Full Stack Java Developer',sr:'Full Stack Java Developer'}, when:{en:'Feb 2017 – Jun 2020',sr:'Feb 2017 – Jun 2020'},
+   p:{en:'Multiple enterprise projects across fintech, insurance and the public sector, with full stack responsibilities in distributed teams.',sr:'Više enterprise projekata u fintech-u, osiguranju i javnom sektoru, sa full stack odgovornostima u distribuiranim timovima.'},
+   d:{en:['Designed an IAM microservice with Keycloak for Accelex, an investment data platform, and refactored the monolith into microservices','Built data processing software for Transamerica Insurance, integrating the JIRA API with Angular 7 and Spring Boot','Developed insurance workflow applications for Prima Solutions (Protexia and Galian) in Angular, Java and Oracle SQL','Delivered a student registration portal for the University of Novi Sad and an internal HR management system','Worked in distributed teams under Scrum-based Agile methodology'],
+      sr:['Dizajnirao IAM mikroservis sa Keycloak-om za Accelex, platformu za investicione podatke, i razbio monolit na mikroservise','Napravio softver za obradu podataka za Transamerica Insurance, uz integraciju JIRA API-ja, Angular 7 i Spring Boot','Razvijao aplikacije za tokove rada u osiguranju za Prima Solutions (Protexia i Galian) u Angularu, Javi i Oracle SQL-u','Isporučio portal za prijavu studenata za Univerzitet u Novom Sadu i interni HR sistem','Radio u distribuiranim timovima po Scrum Agile metodologiji']},
+   tech:['Java','Spring Boot','Angular 4–8','Redux','PostgreSQL','Oracle SQL','MongoDB','DynamoDB','Docker','Keycloak','Kafka','Jenkins'] },
+ { id:'prozone', yr:'2020–2022', short:{en:'Prozone',sr:'Prozone'}, t:{en:'Prozone',sr:'Prozone'},
+   role:{en:'Full Stack Java Developer',sr:'Full Stack Java Developer'}, when:{en:'Jun 2020 – Oct 2022',sr:'Jun 2020 – Okt 2022'},
+   p:{en:'Software for a national agency and Dipos (real estate).',sr:'Softver za jednu nacionalnu agenciju i za Dipos (nekretnine).'},
+   d:{en:['Developed and maintained three interconnected applications','Built RESTful services with Spring Boot and Spring Security','Designed Angular 8 / TypeScript frontend components wired to backend services','Modelled MSSQL and MySQL databases using a code-first approach with Hibernate','Designed and generated reporting across the platform with Jasper'],
+      sr:['Razvijao i održavao tri međusobno povezane aplikacije','Pravio RESTful servise u Spring Boot-u i Spring Security-ju','Dizajnirao Angular 8 / TypeScript komponente frontenda povezane sa backend servisima','Modelovao MSSQL i MySQL baze po code-first pristupu uz Hibernate','Dizajnirao i generisao izveštaje na celoj platformi pomoću Jaspera']},
+   tech:['Java','Spring Boot','Spring Security','Angular 8','TypeScript','Bootstrap','MSSQL','MySQL','Jasper','Hibernate','Maven','Git'] },
+ { id:'elemental', yr:'2022–', short:{en:'Elemental',sr:'Elemental'}, t:{en:'Elemental Tech',sr:'Elemental Tech'},
+   role:{en:'Full Stack Java Developer',sr:'Full Stack Java Developer'}, when:{en:'Oct 2022 – Present (support)',sr:'Okt 2022 – danas (podrška)'},
+   p:{en:'Business management software used by around 20 kindergartens, plus Elemental Mini – Rebus.',sr:'Softver za upravljanje poslovanjem koji koristi oko 20 vrtića, plus Elemental Mini – Rebus.'},
+   d:{en:['Led a small development team, delivering the project within agreed deadlines','Designed the database layer with Hibernate and built the backend with Spring Boot and Spring Security','Developed new features and refactored existing ones across backend and Angular 14 frontend','On Elemental Mini – Rebus, built backend functionality in Spring Boot and shaped the project architecture for scalability, maintainability and performance','Active development ran until early 2024; since then occasional maintenance and support alongside my full-time role'],
+      sr:['Vodio mali razvojni tim i isporučio projekat u dogovorenim rokovima','Dizajnirao sloj baze podataka pomoću Hibernate-a i napravio backend u Spring Boot-u i Spring Security-ju','Razvijao nove funkcionalnosti i refaktorisao postojeće u backendu i Angular 14 frontendu','Na projektu Elemental Mini – Rebus napravio backend funkcionalnosti u Spring Boot-u i oblikovao arhitekturu radi skalabilnosti, održivosti i performansi','Aktivan razvoj trajao je do početka 2024; od tada povremeno održavanje i podrška uz posao sa punim radnim vremenom']},
+   tech:['Java','Spring Boot','Spring Security','Angular 14','Bootstrap 5','MySQL','Firebase','Hibernate','Maven','Git'] },
+ { id:'puzzles', yr:'2024', short:{en:'PuzzlesCloud',sr:'PuzzlesCloud'}, t:{en:'PuzzlesCloud',sr:'PuzzlesCloud'},
+   role:{en:'Full Stack Java Developer',sr:'Full Stack Java Developer'}, when:{en:'Mar 2024 – Dec 2024',sr:'Mar 2024 – Dec 2024'},
+   p:{en:'Software for processing technical documentation. I owned the complete redesign and optimisation of an existing application central to user interaction and internal data processing.',sr:'Softver za obradu tehničke dokumentacije. Vodio sam kompletan redizajn i optimizaciju postojeće aplikacije ključne za interakciju sa korisnicima i internu obradu podataka.'},
+   d:{en:['Analysed the existing solution to identify technical debt and performance bottlenecks','Refactored legacy code for maintainability and readability','Applied modern development principles and design patterns to improve scalability','Collaborated with designers to improve the user experience','Optimised application performance, reducing load times and increasing responsiveness'],
+      sr:['Analizirao postojeće rešenje radi uočavanja tehničkog duga i uskih grla u performansama','Refaktorisao legacy kod radi održivosti i čitljivosti','Primenio savremene principe razvoja i dizajn šablone radi bolje skalabilnosti','Sarađivao sa dizajnerima na poboljšanju korisničkog iskustva','Optimizovao performanse aplikacije, skratio vreme učitavanja i povećao responzivnost']},
+   tech:['Java','Spring Boot','Spring Security','Angular 14','TypeScript','Bootstrap','MSSQL','Hibernate','Maven','Git'] },
+ { id:'qcerris', yr:'2024–2026', short:{en:'QCerris',sr:'QCerris'}, t:{en:'QCerris',sr:'QCerris'},
+   role:{en:'Backend Java Developer, Team Lead',sr:'Backend Java Developer, Team Lead'}, when:{en:'Jul 2024 – Nov 2026',sr:'Jul 2024 – Nov 2026'},
+   p:{en:'Investment fund management platform for financial institutions, tracking existing investments and producing forecasts for future ones.',sr:'Platforma za upravljanje investicionim fondovima za finansijske institucije: prati postojeće investicije i pravi prognoze za buduće.'},
+   d:{en:['Led a team of seven engineers: technical direction and architecture decisions, sprint planning and task allocation, code review and coding standards, onboarding of new developers, and direct communication with client stakeholders','Developed and maintained REST APIs and service logic in Java and Spring Boot','Designed and optimised schemas and queries in PostgreSQL across a multi-tenant architecture spanning over 5,000 tenant databases','Implemented investment tracking, fund value calculations and handling of time-sensitive financial data','Wrote and maintained unit and integration tests to keep the system stable and accurate','Implemented API security mechanisms, including token-based authentication and access control','Improved performance and code quality through code reviews and technical optimisation'],
+      sr:['Vodio tim od sedam inženjera: tehnički pravac i arhitektonske odluke, planiranje sprintova i raspodela zadataka, code review i standardi kodiranja, uvođenje novih developera i direktna komunikacija sa klijentima','Razvijao i održavao REST API-je i servisnu logiku u Javi i Spring Boot-u','Dizajnirao i optimizovao šeme i upite u PostgreSQL-u u multi-tenant arhitekturi sa preko 5.000 tenant baza','Implementirao praćenje investicija, obračun vrednosti fondova i obradu vremenski osetljivih finansijskih podataka','Pisao i održavao unit i integracione testove radi stabilnosti i tačnosti sistema','Implementirao mehanizme API bezbednosti, uključujući autentifikaciju tokenima i kontrolu pristupa','Poboljšavao performanse i kvalitet koda kroz code review i tehničku optimizaciju']},
+   tech:['Java','Spring Boot','Spring Security','PostgreSQL','Hibernate','Git','Claude Code'] },
+ { id:'ready2wash', yr:'2026–', short:{en:'ready2Wash',sr:'ready2Wash'}, t:{en:'ready2Wash',sr:'ready2Wash'},
+   when:{en:'Dec 2026 – Present',sr:'Dec 2026 – danas'},
+   p:{en:'A new chapter, starting December 2026. More details coming soon.',sr:'Novo poglavlje, od decembra 2026. Više detalja uskoro.'} },
+ { id:'toolbox', short:{en:'Toolbox',sr:'Alati'}, t:{en:'Toolbox',sr:'Alati'},
+   p:{en:'The treasure at the bottom: Java and Angular systems for fintech, insurance and the public sector, with AI tooling in everyday development.',sr:'Blago na dnu: Java i Angular sistemi za fintech, osiguranje i javni sektor, uz AI alate u svakodnevnom razvoju.'},
+   d:{en:['Languages: Java, TypeScript, JavaScript, Dart','Backend: Spring Boot, Spring Security, REST, Hibernate, Kafka','Frontend: Angular 4–14, TypeScript, HTML, SCSS, Bootstrap, Redux','Databases: PostgreSQL, MySQL, MSSQL, Oracle SQL, MongoDB, DynamoDB','Cloud & infra: AWS (EC2, S3, RDS), Docker, Jenkins, Keycloak, Firebase','Tools: Cursor, Claude Code, ChatGPT, Gemini, Git, SVN, Maven, Jira, Jasper','Practices: Agile, Scrum, Kanban, code review, mentoring','Courses: Spring 5, Angular 8, React, Flutter & Dart, Kafka, Firebase, Leadership Skills','Spoken: Serbian (native), English (B2, professional)'],
+      sr:['Jezici: Java, TypeScript, JavaScript, Dart','Backend: Spring Boot, Spring Security, REST, Hibernate, Kafka','Frontend: Angular 4–14, TypeScript, HTML, SCSS, Bootstrap, Redux','Baze: PostgreSQL, MySQL, MSSQL, Oracle SQL, MongoDB, DynamoDB','Cloud i infrastruktura: AWS (EC2, S3, RDS), Docker, Jenkins, Keycloak, Firebase','Alati: Cursor, Claude Code, ChatGPT, Gemini, Git, SVN, Maven, Jira, Jasper','Prakse: Agile, Scrum, Kanban, code review, mentorstvo','Kursevi: Spring 5, Angular 8, React, Flutter & Dart, Kafka, Firebase, Leadership Skills','Govorim: srpski (maternji), engleski (B2, profesionalni)']} }
+];
+function idx(list,id){for(var k=0;k<list.length;k++)if(list[k].id===id)return k;return 0;}
+var CAREERI=idx(MAIN,'career'), POOFI=idx(MAIN,'poof'), LASTMAIN=MAIN.length-1, QCERRISI=idx(SEA,'ready2wash');
+
+var I = {
+ en:{role:'Senior software engineer · Java, Spring Boot, Angular, AWS',style:'Style',chr:'Character',lang:'Language',
+     next:'Next:',skipCareer:'Skip to my career',dive:'Dive into my career',skipDive:'Skip the dive',skipNow:'Jump to current role',skipContact:'Jump to contact',
+     surface:'Surface and continue',surfaceLbl:'Surface',under:'Underwater',more:'More about this',less:'Show less',
+     where:'Born. Where to next?',github:'GitHub',linkedin:'LinkedIn',email:'Email',cv:'Download CV',replay:'Replay from the start',
+     hint:'Tip: click any stop on the map, or use the arrow keys. Diamonds are side quests, and the career is underwater.',
+     view:'View',views:{game:'Game',classic:'Classic'},hintGame:'Walk with the arrow keys or WASD, or click and tap where you want to go. Click a building to travel there, Enter goes to the next stop, and walking off the end of the dock is a dive.',
+     styles:{flat:'Flat',pixel:'Pixel',noir:'Noir',blueprint:'Blueprint',sunrise:'Sunrise'}, chars:{me:'Me',block:'Block',stick:'Stick',blob:'Blob'}},
+ sr:{role:'Senior software engineer · Java, Spring Boot, Angular, AWS',style:'Stil',chr:'Lik',lang:'Jezik',
+     next:'Dalje:',skipCareer:'Preskoči na karijeru',dive:'Zaroni u moju karijeru',skipDive:'Preskoči ronjenje',skipNow:'Skoči na trenutni posao',skipContact:'Skoči na kontakt',
+     surface:'Izroni i nastavi',surfaceLbl:'Površina',under:'Pod vodom',more:'Više o ovome',less:'Prikaži manje',
+     where:'Rođen. Kuda dalje?',github:'GitHub',linkedin:'LinkedIn',email:'Email',cv:'Preuzmi CV',replay:'Ponovi od početka',
+     hint:'Savet: klikni bilo koju stanicu na mapi ili koristi strelice. Rombovi su sporedne misije, a karijera je pod vodom.',
+     view:'Prikaz',views:{game:'Igra',classic:'Klasika'},hintGame:'Hodaj strelicama ili WASD, ili klikni i dodirni gde želiš da ideš. Klik na zgradu te vodi do nje, Enter ide na sledeću stanicu, a hod sa kraja mola je ronjenje.',
+     styles:{flat:'Flat',pixel:'Pixel',noir:'Noir',blueprint:'Blueprint',sunrise:'Sunrise'}, chars:{me:'Ja',block:'Blok',stick:'Štapić',blob:'Blob'}}
+};
+
+// ---------- SCENES (viewBox 800x320, ground at y=250) ----------
+function chip(x,y,w,label){return '<g><rect class="w ln" x="'+x+'" y="'+y+'" width="'+w+'" height="30" rx="15"/><text class="t" x="'+(x+w/2)+'" y="'+(y+20)+'" text-anchor="middle" style="font-size:15px">'+label+'</text></g>';}
+function chipCloud(labels,x0,y0,xmax){
+  var x=x0,y=y0,s='';
+  labels.forEach(function(l){var w=Math.round(l.length*9.4+26); if(x+w>xmax){x=x0;y+=40;} s+=chip(x,y,w,l); x+=w+10;});
+  return s;
+}
+function wins(x,y,cols,rows,w,h,gx,gy){var s='';for(var i=0;i<cols;i++)for(var j=0;j<rows;j++)s+='<rect class="w ln nf" x="'+(x+i*gx)+'" y="'+(y+j*gy)+'" width="'+w+'" height="'+h+'"/>';return s;}
+function db(x,y){return '<path class="b ln" d="M'+x+' '+(y+7)+' v24 a22 7 0 0 0 44 0 v-24z"/><ellipse class="w ln" cx="'+(x+22)+'" cy="'+(y+7)+'" rx="22" ry="7"/>';}
+function browser(x,y,w,h){return '<rect class="w ln" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6"/><rect class="o" x="'+(x+1.5)+'" y="'+(y+1.5)+'" width="'+(w-3)+'" height="16" rx="5"/><rect class="a" x="'+(x+10)+'" y="'+(y+30)+'" width="'+(w*.5)+'" height="6" rx="2"/><rect class="b" x="'+(x+10)+'" y="'+(y+44)+'" width="'+(w*.7)+'" height="6" rx="2"/><rect class="o" x="'+(x+10)+'" y="'+(y+58)+'" width="'+(w*.4)+'" height="6" rx="2"/>';}
+var WAVE='t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0';
+var SCENES = {
+ birth:'<circle class="b" cx="640" cy="68" r="26"/><rect class="w ln nf" x="430" y="165" width="150" height="70" rx="6"/>'
+  +[450,470,490,510,530,550].map(function(x){return '<line class="ln" x1="'+x+'" y1="165" x2="'+x+'" y2="235"/>';}).join('')
+  +'<rect class="a" x="430" y="212" width="150" height="16" rx="4"/><line class="ln" x1="440" y1="235" x2="440" y2="250"/><line class="ln" x1="570" y1="235" x2="570" y2="250"/>'
+  +'<text class="t" x="505" y="130" text-anchor="middle" style="font-size:26px">Hello, world!</text>',
+ kindergarten:'<circle class="a" cx="650" cy="70" r="28"/>'
+  +'<rect class="a" x="440" y="200" width="50" height="50"/><rect class="b" x="494" y="200" width="50" height="50"/><rect class="o" x="467" y="148" width="50" height="50"/><rect class="a" x="548" y="200" width="50" height="50"/>'
+  +'<text class="t" x="465" y="235" text-anchor="middle" style="font-size:30px">A</text><text class="t" x="519" y="235" text-anchor="middle" style="font-size:30px">B</text><text class="t" x="492" y="183" text-anchor="middle" style="font-size:30px">C</text><text class="t" x="573" y="235" text-anchor="middle" style="font-size:30px">1</text>',
+ primary:'<rect class="o" x="430" y="150" width="240" height="100"/><polygon class="a" points="418,150 550,92 682,150"/><rect class="b" x="522" y="196" width="56" height="54"/><rect class="w ln nf" x="452" y="174" width="44" height="38"/><rect class="w ln nf" x="604" y="174" width="44" height="38"/>'
+  +'<line class="ln" x1="550" y1="92" x2="550" y2="52"/><polygon class="b" points="550,52 584,62 550,72"/><circle class="w ln" cx="550" cy="128" r="12"/>',
+ high:'<rect class="o" x="440" y="104" width="220" height="146"/><rect class="a" x="430" y="94" width="240" height="14"/>'
+  +wins(458,126,4,2,32,34,50,50)+'<rect class="b" x="532" y="212" width="36" height="38"/><text class="t" x="720" y="130" text-anchor="middle" style="font-size:30px">f(x)</text>'
+  +'<rect class="a" x="690" y="236" width="60" height="14"/><rect class="b" x="696" y="222" width="52" height="14"/>',
+ uni:'<polygon class="a" points="426,134 550,76 674,134"/><rect class="o" x="426" y="134" width="248" height="14"/>'
+  +[0,1,2,3,4].map(function(i){return '<rect class="w ln nf" x="'+(446+i*46)+'" y="150" width="24" height="76"/>';}).join('')
+  +'<rect class="o" x="420" y="226" width="260" height="12"/><rect class="o" x="410" y="238" width="280" height="12"/>'
+  +'<text class="t" x="550" y="127" text-anchor="middle" style="font-size:24px">&lt;/&gt;</text>',
+ sport:'<circle class="ln nf" cx="460" cy="212" r="36"/><circle class="ln nf" cx="580" cy="212" r="36"/>'
+  +'<g class="ln nf" style="stroke:#6f7d4f;stroke-width:5"><polyline points="460,212 495,162 560,162 580,212"/><line x1="510" y1="212" x2="495" y2="162"/><line x1="510" y1="212" x2="560" y2="162"/></g>'
+  +'<rect x="512" y="176" width="10" height="26" rx="4" fill="#e6eef5" stroke="#14202e" stroke-width="1.5"/>'
+  +'<line class="ln" x1="482" y1="156" x2="508" y2="156"/><polyline class="ln nf" points="560,162 568,148 586,148"/>'
+  +'<ellipse class="w ln" cx="672" cy="178" rx="22" ry="30"/><line class="ln" x1="672" y1="208" x2="672" y2="248"/><circle class="b" cx="724" cy="236" r="9"/>'
+  +'<text class="t" x="640" y="80" text-anchor="middle" style="font-size:22px">Hobby</text>',
+ career:'<rect class="wtr" x="440" y="250" width="360" height="70"/>'
+  +'<path class="ln nf" d="M450 268 q15 -8 30 0 '+WAVE+'"/><path class="ln nf" d="M470 294 q15 -8 30 0 '+WAVE+'"/>'
+  +'<rect class="o ln" x="430" y="246" width="190" height="9" rx="2"/><rect class="o" x="452" y="255" width="9" height="46"/><rect class="o" x="590" y="255" width="9" height="46"/>'
+  +'<circle class="a ln" cx="720" cy="252" r="14"/><line class="ln" x1="720" y1="238" x2="720" y2="206"/><polygon class="b" points="720,206 750,216 720,226"/>'
+  +'<text class="t" x="625" y="130" text-anchor="middle" style="font-size:22px">my CV is underwater ↓</text>',
+ synechron:'<rect class="o" x="430" y="130" width="70" height="120"/><rect class="o" x="505" y="92" width="84" height="158"/><rect class="o" x="594" y="154" width="70" height="96"/>'
+  +wins(442,146,2,3,18,22,30,32)+wins(520,108,2,4,22,22,36,32)+wins(606,170,2,2,18,22,30,32)
+  +'<rect class="w ln" x="476" y="54" width="160" height="30" rx="4"/><text class="t" x="556" y="76" text-anchor="middle" style="font-size:19px">Synechron</text>'
+  +'<circle class="a ln" cx="706" cy="160" r="15"/><rect class="a" x="719" y="156" width="40" height="8"/><rect class="a" x="745" y="164" width="7" height="12"/><text class="t tf" x="722" y="204" text-anchor="middle" style="font-size:16px">IAM</text>',
+ prozone:browser(420,120,104,86)+browser(534,120,104,86)+browser(648,120,104,86)
+  +'<line class="ln" x1="524" y1="162" x2="534" y2="162"/><line class="ln" x1="638" y1="162" x2="648" y2="162"/>'
+  +'<text class="t tf" x="586" y="88" text-anchor="middle" style="font-size:24px">3 apps · 1 platform</text><rect class="o" x="420" y="232" width="332" height="6" rx="3"/>',
+ elemental:'<rect class="o" x="430" y="150" width="180" height="100"/><polygon class="a" points="418,150 520,94 622,150"/><rect class="b" x="502" y="196" width="40" height="54"/>'
+  +'<rect class="w ln nf" x="450" y="172" width="34" height="30"/><rect class="w ln nf" x="560" y="172" width="34" height="30"/><circle class="w ln" cx="520" cy="130" r="11"/>'
+  +'<rect class="a" x="640" y="214" width="36" height="36"/><rect class="b" x="678" y="214" width="36" height="36"/><rect class="o" x="659" y="176" width="36" height="36"/>'
+  +'<text class="t tf" x="640" y="84" text-anchor="middle" style="font-size:24px">≈ 20 kindergartens</text>',
+ puzzles:'<rect class="a" x="470" y="72" width="80" height="80"/><circle class="a" cx="552" cy="112" r="10"/><rect class="b" x="470" y="158" width="80" height="80"/><circle class="b" cx="510" cy="156" r="10"/><rect class="o" x="556" y="72" width="80" height="80"/>'
+  +'<rect class="ln nf" stroke-dasharray="7 7" x="556" y="158" width="80" height="80"/>'
+  +'<g transform="rotate(14 700 120)"><rect class="a" x="660" y="80" width="80" height="80"/><circle class="a" cx="660" cy="120" r="10"/></g>',
+ qcerris:[0,1,2,3,4,5,6].map(function(i){var x=440+i*42;return '<circle class="w ln" cx="'+x+'" cy="70" r="9" style="stroke-width:2"/><line class="ln" x1="'+x+'" y1="79" x2="'+x+'" y2="104" style="stroke-width:2"/><line class="ln" x1="'+(x-9)+'" y1="90" x2="'+(x+9)+'" y2="90" style="stroke-width:2"/>';}).join('')
+  +'<text class="t tf" x="566" y="44" text-anchor="middle" style="font-size:18px">team of 7</text><text class="t tf" x="576" y="136" text-anchor="middle" style="font-size:18px">5,000+ tenant databases</text>'
+  +[0,1,2,3,4].map(function(c){return [0,1].map(function(r){return db(436+c*62,150+r*50);}).join('');}).join(''),
+ ready2wash:'<rect class="w ln" x="470" y="70" width="18" height="150"/><rect class="w ln" x="652" y="70" width="18" height="150"/><rect class="o ln" x="460" y="50" width="220" height="30" rx="6"/><text class="t" x="570" y="72" text-anchor="middle" style="font-size:18px">WASH</text><rect class="w ln" x="520" y="170" width="100" height="34" rx="8"/><rect class="w ln" x="535" y="146" width="70" height="26" rx="8"/><circle class="o ln" cx="542" cy="206" r="12"/><circle class="o ln" cx="598" cy="206" r="12"/>',
+ poof:'<rect class="w ln" x="430" y="66" width="240" height="168" rx="10"/><rect class="o" x="432" y="68" width="236" height="24" rx="8"/>'
+  +'<circle class="a" cx="446" cy="80" r="4"/><circle class="b" cx="460" cy="80" r="4"/><circle class="w" cx="474" cy="80" r="4"/>'
+  +'<text class="t" x="640" y="85" text-anchor="end" style="font-size:13px">poofed.app</text>'
+  +'<rect class="o" x="448" y="106" width="204" height="40" rx="6"/><rect class="a" x="458" y="118" width="70" height="7" rx="2"/><rect class="o ln nf" x="458" y="132" width="120" height="6" rx="2"/>'
+  +'<rect class="o" x="448" y="156" width="204" height="40" rx="6"/><rect class="b" x="458" y="168" width="90" height="7" rx="2"/><rect class="o ln nf" x="458" y="182" width="150" height="6" rx="2"/>'
+  +'<rect class="o" x="448" y="206" width="204" height="18" rx="6"/>'
+  +'<path class="a" d="M710 56 L718 84 L746 92 L718 100 L710 128 L702 100 L674 92 L702 84Z"/>',
+ toolbox:chipCloud(['Java','Spring Boot','Spring Security','Angular','PostgreSQL','Kafka','Docker','AWS','Keycloak','Claude Code'],416,36,776)
+  +'<rect class="o ln" x="650" y="212" width="110" height="38" rx="5"/><path class="a ln" d="M650 212 Q705 168 760 212Z"/><rect class="b ln" x="698" y="214" width="14" height="18" rx="2"/>',
+ summary:'<polygon class="o" points="470,250 570,130 670,250"/><polygon class="w" points="545,155 570,130 595,155 582,150 570,160 558,150"/><line class="ln" x1="570" y1="130" x2="570" y2="92"/><polygon class="a" points="570,92 604,103 570,114"/>'
+  +'<rect class="w ln" x="440" y="40" width="100" height="60" rx="8"/><text class="t" x="490" y="72" text-anchor="middle" style="font-size:26px">9+</text><text class="t" x="490" y="90" text-anchor="middle" style="font-size:13px">years</text>'
+  +'<rect class="w ln" x="690" y="40" width="100" height="60" rx="8"/><text class="t" x="740" y="72" text-anchor="middle" style="font-size:26px">7</text><text class="t" x="740" y="90" text-anchor="middle" style="font-size:13px">engineers led</text>'
+  +'<rect class="w ln" x="690" y="112" width="100" height="60" rx="8"/><text class="t" x="740" y="144" text-anchor="middle" style="font-size:22px">5,000+</text><text class="t" x="740" y="162" text-anchor="middle" style="font-size:13px">tenant DBs</text>',
+ contact:'<rect class="o" x="540" y="118" width="12" height="132"/><rect class="w ln" x="430" y="70" width="232" height="52" rx="8"/><text class="t" x="546" y="106" text-anchor="middle" style="font-size:28px">Hire me</text>'
+  +'<rect class="w ln" x="470" y="134" width="190" height="34" rx="8"/><text class="t" x="565" y="157" text-anchor="middle" style="font-size:16px">Remote · EN / SR</text>'
+  +'<rect class="w ln" x="690" y="198" width="70" height="46" rx="4"/><polyline class="ln nf" points="690,198 725,226 760,198"/>'
+};
+
+// ---------- CHARACTERS (origin at the feet, about 110 units tall) ----------
+// CHARS = body (legs, torso, arms); HEADS = head group, so the head can grow bigger on a child and stay upright while swimming.
+var CHARS = {
+ me:'<g id="legL"><rect class="pt" x="-11" y="-46" width="10" height="46" rx="4"/><rect class="shoe" x="-13" y="-5" width="14" height="6" rx="3"/></g>'
+  +'<g id="legR"><rect class="pt" x="1" y="-46" width="10" height="46" rx="4"/><rect class="shoe" x="-1" y="-5" width="14" height="6" rx="3"/></g>'
+  +'<rect class="sh" x="-17" y="-89" width="34" height="45" rx="10"/><path class="wh" opacity=".55" d="M-7 -89 L0 -79 L-1 -89Z M7 -89 L0 -79 L1 -89Z"/><line x1="0" y1="-79" x2="0" y2="-48" stroke="#000" stroke-opacity=".13" stroke-width="1.5"/>'
+  +'<g id="armL"><rect class="sh" x="-25" y="-86" width="9" height="36" rx="4"/><circle class="sk" cx="-20.5" cy="-48" r="4.5"/></g>'
+  +'<g id="armR"><rect class="sh" x="16" y="-86" width="9" height="36" rx="4"/><circle class="sk" cx="20.5" cy="-48" r="4.5"/></g>',
+ block:'<g id="legL"><rect class="pt" x="-12" y="-48" width="11" height="48"/><rect class="shoe" x="-13" y="-5" width="13" height="5"/></g><g id="legR"><rect class="pt" x="1" y="-48" width="11" height="48"/><rect class="shoe" x="0" y="-5" width="13" height="5"/></g>'
+  +'<rect class="sh" x="-12" y="-82" width="24" height="36"/>'
+  +'<g id="armL"><rect class="sh" x="-20" y="-82" width="8" height="30"/></g><g id="armR"><rect class="sh" x="12" y="-82" width="8" height="30"/></g>',
+ stick:'<g id="legL"><line class="ln" x1="0" y1="-48" x2="-9" y2="0"/></g><g id="legR"><line class="ln" x1="0" y1="-48" x2="9" y2="0"/></g>'
+  +'<line class="ln" x1="0" y1="-48" x2="0" y2="-88"/><g id="armL"><line class="ln" x1="0" y1="-82" x2="-14" y2="-52"/></g><g id="armR"><line class="ln" x1="0" y1="-82" x2="14" y2="-52"/></g>',
+ blob:'<g id="legL"><ellipse class="pt" cx="-14" cy="-5" rx="12" ry="7"/></g><g id="legR"><ellipse class="pt" cx="14" cy="-5" rx="12" ry="7"/></g>'
+  +'<ellipse class="sh" cx="0" cy="-58" rx="32" ry="44"/>'
+  +'<g id="armL"><ellipse class="sh" cx="-34" cy="-48" rx="7" ry="14"/></g><g id="armR"><ellipse class="sh" cx="34" cy="-48" rx="7" ry="14"/></g>'
+};
+var HEADS = {
+ // face a little longer than wide, short dark hair with receding temples, green eyes, warm smile, only a hint of stubble
+ me:'<rect class="sk" x="-5" y="-92" width="10" height="9"/>'
+  +'<circle class="sk" cx="-14.6" cy="-101" r="3.4"/><circle class="sk" cx="14.6" cy="-101" r="3.4"/>'
+  +'<ellipse class="sk" cx="0" cy="-102" rx="14.6" ry="17.6"/>'
+  +'<path class="hr" opacity=".16" d="M-13.6 -100 C-13 -88 13 -88 13.6 -100 C10 -93.5 -10 -93.5 -13.6 -100Z"/>'
+  +'<path class="hr" d="M-14.8 -105 C-17 -126 17 -126 14.8 -105 C13.6 -109.5 11.5 -113 6 -114 C0 -115.5 -6 -114 -9.5 -112.5 C-12 -111 -13.6 -108.5 -14.8 -105Z"/>'
+  +'<path d="M-10.6 -109.2 Q-6.5 -111.4 -2.6 -109.4 M2.6 -109.4 Q6.5 -111.4 10.6 -109.2" fill="none" stroke="#3a2a20" stroke-width="2" stroke-linecap="round"/>'
+  +'<ellipse class="wh" cx="-6.2" cy="-104.4" rx="3.3" ry="2.3"/><ellipse class="wh" cx="6.2" cy="-104.4" rx="3.3" ry="2.3"/>'
+  +'<circle class="eye" cx="-6" cy="-104.4" r="1.9"/><circle class="eye" cx="6" cy="-104.4" r="1.9"/><circle class="dk" cx="-6" cy="-104.4" r=".9"/><circle class="dk" cx="6" cy="-104.4" r=".9"/>'
+  +'<path class="nz" d="M0 -103 Q-2.6 -97.5 0 -96.8"/>'
+  +'<path d="M-5 -92 Q0 -88.4 5 -92" fill="none" stroke="#b0605a" stroke-width="1.6" stroke-linecap="round"/>',
+ block:'<rect class="sk" x="-12" y="-108" width="24" height="26"/><rect class="hr" x="-12" y="-112" width="24" height="9"/>'
+  +'<rect class="wh" x="-4" y="-89" width="8" height="2"/><rect class="dk" x="-7" y="-98" width="4" height="5"/><rect class="dk" x="3" y="-98" width="4" height="5"/>',
+ stick:'<circle class="w ln" cx="0" cy="-104" r="15"/><circle class="fgf" cx="-5" cy="-106" r="2"/><circle class="fgf" cx="5" cy="-106" r="2"/>',
+ blob:'<circle class="wh" cx="-11" cy="-70" r="7"/><circle class="wh" cx="11" cy="-70" r="7"/><circle class="dk" cx="-9" cy="-70" r="3.2"/><circle class="dk" cx="13" cy="-70" r="3.2"/>'
+  +'<path d="M-9 -52 Q0 -42 9 -52" fill="none" stroke="#14202e" stroke-width="3" stroke-linecap="round"/>'
+};
+var PIVOT = {
+ me:{legL:[0,-46],legR:[0,-46],armL:[-20,-84],armR:[20,-84]},
+ block:{legL:[0,-48],legR:[0,-48],armL:[-16,-82],armR:[16,-82]},
+ stick:{legL:[0,-48],legR:[0,-48],armL:[0,-82],armR:[0,-82]},
+ blob:{legL:[0,-40],legR:[0,-40],armL:[-30,-60],armR:[30,-60]}
+};
+var HEADPIV = { me:[0,-88], block:[0,-82], stick:[0,-88], blob:[0,-62] };
+var HEADGROWS = { me:1, block:1, stick:1, blob:0 };
+var HEAD = { me:{y:-102,r:15,e:-104}, block:{y:-95,r:13,e:-96}, stick:{y:-104,r:15,e:-106}, blob:{y:-64,r:30,e:-70} };
+var PACKX = { me:-28, block:-24, stick:-20, blob:-44 };
+var LAPX  = { me:9, block:6, stick:4, blob:18 };
+var FINX  = { me:[-6,6], block:[-6,7], stick:[-9,9], blob:[-14,14] };
+// outfits keep their real colours in every style
+var OUT = {
+ baby:{shirt:'#f4f1ff',pants:'#f4f1ff'}, kid:{shirt:'#ff8a5c',pants:'#3a4a66'},
+ student:{shirt:'#2f7df6',pants:'#3a4a66',pack:true}, casual:{shirt:'#9fae94',pants:'#34415c'},
+ kit:{shirt:'#b4501f',pants:'#15181d',helmet:true},
+ diver:{shirt:'#ff7a3d',pants:'#202c40',mask:true,tank:true,fins:true}
+};
+function accBack(c,o){
+  if(o.pack) return '<rect class="a" x="'+PACKX[c]+'" y="'+(c==='blob'?-94:-86)+'" width="14" height="36" rx="5"/>';
+  if(o.tank) return '<rect class="tank" x="'+PACKX[c]+'" y="'+(c==='blob'?-96:-90)+'" width="14" height="42" rx="6"/><rect class="tank" x="'+(PACKX[c]+4)+'" y="'+(c==='blob'?-102:-96)+'" width="6" height="7" rx="2"/>';
+  return '';
+}
+function headAcc(c,o){
+  var h=HEAD[c], s='';
+  if(o.helmet){var R=h.r+3; s+='<path class="helm" d="M'+(-R)+' '+(h.y-1)+' A'+R+' '+R+' 0 0 1 '+R+' '+(h.y-1)+'Z"/><rect class="shade" x="'+(-h.r*.85)+'" y="'+(h.e-4)+'" width="'+(h.r*1.7)+'" height="7" rx="3"/>';}
+  if(o.mask){s+='<rect class="mask" x="'+(-h.r*.98)+'" y="'+(h.e-5)+'" width="'+(h.r*1.96)+'" height="10" rx="4.5"/>';}
+  return s;
+}
+function accFront(c,o){return o.laptop?'<rect class="lt" x="'+LAPX[c]+'" y="-64" width="30" height="6" rx="2"/>':'';}
+
+// ---------- STATE ----------
+var STYLES=['flat','pixel','noir','blueprint','sunrise'];
+var state={level:'main',i:0,style:'pixel',chr:'me',lang:'en',mode:'game',more:true};
+function LIST(){return state.level==='sea'?SEA:MAIN;}
+function cur(){return LIST()[state.i];}
+function load(){try{var s=JSON.parse(localStorage.getItem('borko-life-4')||'{}');['style','chr','lang','mode'].forEach(function(k){if(s[k])state[k]=s[k];});}catch(e){}
+  if(STYLES.indexOf(state.style)<0)state.style='flat'; if(!CHARS[state.chr])state.chr='me'; if(!I[state.lang])state.lang='en'; state.mode='game'; state.style='pixel'; state.chr='me'; state.lang=(location.hash==='#sr')?'sr':'en';}
+function save(){try{localStorage.setItem('borko-life-4',JSON.stringify({style:state.style,chr:state.chr,lang:state.lang,mode:state.mode}));}catch(e){}}
+var $=function(s){return document.querySelector(s);};
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- SVG skeleton ----------
+function buildSvg(){
+  var stars='';for(var k=0;k<46;k++){var x=(k*173)%800,y=(k*89)%200;stars+='<circle class="fgf" cx="'+x+'" cy="'+y+'" r="'+(k%5===0?2:1.2)+'" opacity="'+(0.35+(k%4)*0.15)+'"/>';}
+  var bubbles=[[150,230,0],[330,260,2.2],[470,240,4],[610,255,1.1],[740,235,3.3],[260,245,5]].map(function(b){return '<circle class="bub" cx="'+b[0]+'" cy="'+b[1]+'" r="'+(4+b[2]%3)+'" style="animation-delay:'+b[2]+'s"/>';}).join('');
+  $('#svg').innerHTML='<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky2, var(--sky))"/><stop offset="1" style="stop-color:var(--sky)"/></linearGradient>'
+   +'<linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea1)"/><stop offset="1" style="stop-color:var(--sea2)"/></linearGradient></defs>'
+   +'<g class="land"><rect class="sky" width="800" height="320"/>'
+   +'<g class="stars">'+stars+'</g>'
+   +'<g class="sun"><circle class="a" cx="90" cy="64" r="24" opacity=".85"/></g>'
+   +'<g class="clouds" opacity=".25"><rect class="fgf" x="60" y="50" width="70" height="14"/><rect class="fgf" x="76" y="38" width="38" height="14"/><rect class="fgf" x="300" y="86" width="90" height="14"/><rect class="fgf" x="320" y="74" width="46" height="14"/></g>'
+   +'<rect class="gnd" y="250" width="800" height="70"/><line class="ln" x1="0" y1="250" x2="800" y2="250" opacity=".5"/></g>'
+   +'<g class="water"><rect width="800" height="320" fill="url(#wg)"/>'
+   +'<g opacity=".12"><polygon class="wh" points="120,0 200,0 340,260 200,260"/><polygon class="wh" points="380,0 430,0 560,260 460,260"/><polygon class="wh" points="620,0 680,0 800,240 700,260"/></g>'
+   +'<rect class="sand" y="250" width="800" height="70"/><line class="ln" x1="0" y1="250" x2="800" y2="250" opacity=".35"/>'
+   +'<path class="weed" d="M28 250 q-14 -24 0 -46 q14 -22 0 -50"/><path class="weed" d="M52 250 q12 -20 0 -38 q-12 -18 0 -36"/><path class="weed" d="M772 250 q-14 -24 0 -46 q14 -22 0 -50"/>'
+   +'<g class="fish" style="--fy:110px"><ellipse class="a" cx="0" cy="0" rx="13" ry="6"/><polygon class="a" points="-10,0 -22,-7 -22,7"/><circle class="dk" cx="6" cy="-1" r="1.6"/></g>'
+   +'<g class="fish" style="--fy:214px;animation-duration:31s;animation-delay:-12s"><ellipse class="b" cx="0" cy="0" rx="11" ry="5"/><polygon class="b" points="-9,0 -19,-6 -19,6"/><circle class="dk" cx="5" cy="-1" r="1.4"/></g>'
+   +bubbles+'</g>'
+   +'<g id="scene" class="scene"></g><g id="hero"></g><g id="fx"></g>';
+}
+function setLevelClass(){var s=$('#svg'); if(state.level==='sea') s.classList.add('sea'); else s.classList.remove('sea');}
+function drawHero(){
+  var o=state.level==='sea'?OUT.diver:OUT[cur().fit||'casual'], c=state.chr, h=$('#hero');
+  h.style.setProperty('--shirt',o.shirt); h.style.setProperty('--pants',o.pants);
+  h.innerHTML='<g id="bod">'+accBack(c,o)+CHARS[c]+'<g id="head">'+HEADS[c]+headAcc(c,o)+'</g>'+accFront(c,o)+'</g>';
+  if(o.fins){['legL','legR'].forEach(function(id,k){var g=h.querySelector('#'+id); if(g) g.insertAdjacentHTML('beforeend','<path class="fin" transform="translate('+FINX[c][k]+' 0)" d="M-5 0 L5 0 L9 22 L-9 22Z"/>');});}
+}
+
+// ---------- animation: one loop drives walking, growing, diving and swimming ----------
+var V={x:210,y:250,s:0,rot:0}, A=null, rafId=0;
+function lerp(a,b,t){return a+(b-a)*t;}
+function render(ang){
+  var hero=$('#hero'); if(!hero) return;
+  var q=state.style==='pixel', a=q?Math.round(ang/12)*12:ang;
+  var x=q?Math.round(V.x):V.x, y=q?Math.round(V.y):V.y;
+  hero.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+V.s.toFixed(3)+') rotate('+V.rot.toFixed(1)+' 0 -50)');
+  var hd=hero.querySelector('#head');
+  if(hd){var pv=HEADPIV[state.chr], hs=HEADGROWS[state.chr]?1+(1-Math.min(1,V.s))*.7:1;
+    hd.setAttribute('transform','rotate('+(-V.rot).toFixed(1)+' '+pv[0]+' '+pv[1]+') translate('+pv[0]+' '+pv[1]+') scale('+hs.toFixed(3)+') translate('+(-pv[0])+' '+(-pv[1])+')');}
+  var pv2=PIVOT[state.chr], swim=V.rot>40&&V.rot<120;
+  var map=swim?{legL:a,legR:-a,armL:165+a*.4,armR:175-a*.4}:{legL:a,legR:-a,armL:-a*.8,armR:a*.8};
+  Object.keys(map).forEach(function(id){var el=hero.querySelector('#'+id); if(el) el.setAttribute('transform','rotate('+map[id].toFixed(1)+' '+pv2[id][0]+' '+pv2[id][1]+')');});
+}
+function frame(now){
+  rafId=0; var ang=0, done=null;
+  if(A){
+    var p=Math.min(1,(now-A.t0)/A.dur), e=A.ease?A.ease(p):1-Math.pow(1-p,2), t=now-A.t0;
+    V.x=lerp(A.x0,A.x1,e); V.y=lerp(A.y0,A.y1,e)-(A.arc||0)*4*p*(1-p); V.s=lerp(A.s0,A.s1,e); V.rot=lerp(A.r0,A.r1,e);
+    if(A.gait==='walk'){var ph=t*(A.fast?.022:.014); ang=Math.sin(ph)*30; V.y-=Math.abs(Math.sin(ph))*3*V.s;}
+    else if(A.gait==='kick'){ang=Math.sin(t*.011)*20;}
+    if(p>=1){done=A.done; A=null; ang=0; if(state.level==='sea'){V.rot=80;}}
+  } else if(state.level==='sea'&&!reduce){
+    V.rot=80; V.y=200+Math.sin(now*.002)*5; ang=Math.sin(now*.009)*18;
+  }
+  render(ang);
+  if(done) done();
+  if(A||(state.level==='sea'&&!reduce)) ensureLoop();
+}
+function ensureLoop(){if(!rafId) rafId=requestAnimationFrame(frame);}
+function play(sp){
+  sp.t0=performance.now();
+  if(reduce){V.x=sp.x1;V.y=sp.y1;V.s=sp.s1;V.rot=sp.r1;A=null;render(0);if(sp.done)sp.done();return;}
+  A=sp; ensureLoop();
+}
+function lin(p){return p;}
+function splash(x,y){
+  var fx=$('#fx'); if(!fx||reduce) return; var s='';
+  for(var k=0;k<12;k++){var ang=(-70-k*(40/11)*1)*Math.PI/180*(k%2?1:1); var dx=Math.round((k-5.5)*11), dy=-(40+(k*37)%50);
+    s+='<circle class="drop" cx="'+x+'" cy="'+y+'" r="'+(3+k%3)+'" style="--dx:'+dx+'px;--dy:'+dy+'px"/>';}
+  fx.innerHTML=s; setTimeout(function(){fx.innerHTML='';},1000);
+}
+// arrive: how the character shows up on a new scene
+function arrive(fast){
+  var st=cur();
+  if(state.level==='sea'){
+    play({dur:fast?.6:1.1,x0:-60,x1:190,y0:200,y1:200,s0:1,s1:1,r0:80,r1:80,gait:'kick'});
+  } else if(st.stand){
+    play({dur:.8,x0:st.stand.x,x1:st.stand.x,y0:st.stand.y,y1:st.stand.y,s0:0,s1:st.scale,r0:0,r1:0,gait:'none'});
+  } else {
+    play({dur:fast?.65:1.25,x0:-50,x1:210,y0:250,y1:250,s0:V.s,s1:st.scale,r0:0,r1:0,gait:'walk',fast:fast});
+  }
+}
+
+// ---------- navigation ----------
+function go(i,fast){
+  if(state.mode==='game'){gNav('main',Math.max(0,Math.min(LASTMAIN,i)),'go');return;}
+  state.level='main'; state.i=Math.max(0,Math.min(LASTMAIN,i)); state.more=true;
+  setLevelClass(); renderText(); renderScene(); drawHero(); arrive(!!fast);
+}
+function seaGo(i,fast){
+  if(state.mode==='game'){gNav('sea',Math.max(0,Math.min(SEA.length-1,i)),'go');return;}
+  state.level='sea'; state.i=Math.max(0,Math.min(SEA.length-1,i)); state.more=true;
+  setLevelClass(); renderText(); renderScene(); drawHero(); arrive(!!fast);
+}
+function enterSea(i,quick){
+  if(state.mode==='game'){gNav('sea',i,'dive');return;}
+  state.level='sea'; state.i=i; state.more=true;
+  setLevelClass(); renderText(); renderScene(); drawHero();
+  play({dur:quick?.7:1.1,x0:190,x1:190,y0:-60,y1:200,s0:1,s1:1,r0:80,r1:80,gait:'kick'});
+}
+function diveIn(i){
+  if(state.mode==='game'){gNav('sea',i,'dive');return;}
+  if(state.level!=='main'||reduce){enterSea(i,true);return;}
+  play({dur:.9,x0:V.x,x1:600,y0:250,y1:250,s0:V.s,s1:1,r0:0,r1:0,gait:'walk',fast:true,done:function(){
+    play({dur:.85,x0:600,x1:700,y0:250,y1:276,s0:1,s1:1,r0:0,r1:360,gait:'none',arc:120,ease:lin,done:function(){
+      splash(700,252); enterSea(i,false);
+    }});
+  }});
+}
+function surface(i){
+  if(state.mode==='game'){gNav('main',i,'surface');return;}
+  if(state.level!=='sea'||reduce){go(i,true);return;}
+  play({dur:.7,x0:V.x,x1:V.x,y0:V.y,y1:-40,s0:1,s1:1,r0:80,r1:80,gait:'kick',done:function(){go(i,false);}});
+}
+function next(){
+  if(state.level==='main'){ if(state.i===CAREERI){diveIn(0);return;} go(state.i+1,false); }
+  else { if(state.i<SEA.length-1) seaGo(state.i+1,false); else surface(POOFI); }
+}
+function prev(){
+  if(state.level==='main'){ if(state.i>0) go(state.i-1,true); }
+  else { if(state.i>0) seaGo(state.i-1,true); else go(CAREERI,true); }
+}
+function toNow(){ if(state.level==='sea') seaGo(QCERRISI,true); else diveIn(QCERRISI); }
+function toContact(){ if(state.level==='sea') surface(LASTMAIN); else go(LASTMAIN,true); }
+
+// ---------- rendering ----------
+function L(o){return o[state.lang];}
+function renderCtrls(){
+  var T=I[state.lang];
+  var groups=[['mode',T.view,['game','classic'],T.views],['style',T.style,STYLES,T.styles],['chr',T.chr,['me','block','stick','blob'],T.chars],['lang',T.lang,['en','sr'],{en:'EN',sr:'SR'}]];
+  $('#ctrls').innerHTML=groups.map(function(g){
+    return '<div class="grp"><small>'+g[1]+'</small><div class="seg" role="group" aria-label="'+g[1]+'">'
+      +g[2].map(function(v){return '<button type="button" data-g="'+g[0]+'" data-v="'+v+'" aria-pressed="'+(state[g[0]]===v)+'">'+g[3][v]+'</button>';}).join('')+'</div></div>';
+  }).join('');
+}
+// ---------- JOURNEY MAP: life climbs, the career dives, the finish is the summit ----------
+var ORDER=[['main','birth'],['main','kindergarten'],['main','primary'],['main','high'],['main','uni'],['main','career'],
+  ['sea','synechron'],['sea','prozone'],['sea','elemental'],['sea','puzzles'],['sea','qcerris'],['sea','toolbox'],
+  ['main','poof'],['main','sport'],['main','summary'],['main','contact']];
+var POS=[[60,252],[170,232],[280,205],[390,175],[500,142],[610,114],
+  [705,172],[795,198],[885,222],[975,240],[1065,254],[1130,266],
+  [1345,104],[1445,84],[1545,60],[1650,36]];
+var NODEREF=ORDER.map(function(o){return {level:o[0],i:idx(o[0]==='sea'?SEA:MAIN,o[1])};});
+var WW=1780, WSH=250;
+var LEFTX=[[-40,270]].concat(POS.slice(0,6),[[626,114]]);
+var RIGHTX=[[1160,272],[1230,200],[1290,130]].concat(POS.slice(12),[[1790,24]]);
+var SEAP=POS.slice(6,12);
+function cr(P,i){
+  var p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(P.length-1,i+2)];
+  return [p1,[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6],p2];
+}
+function bz(b){return 'M'+b[0][0]+' '+b[0][1]+' C'+b[1][0].toFixed(1)+' '+b[1][1].toFixed(1)+' '+b[2][0].toFixed(1)+' '+b[2][1].toFixed(1)+' '+b[3][0]+' '+b[3][1];}
+function curveD(P){var d='M'+P[0][0]+' '+P[0][1];for(var i=0;i<P.length-1;i++){var b=cr(P,i);d+=' C'+b[1][0].toFixed(1)+' '+b[1][1].toFixed(1)+' '+b[2][0].toFixed(1)+' '+b[2][1].toFixed(1)+' '+b[3][0]+' '+b[3][1];}return d;}
+function segD(k){
+  if(k<5) return bz(cr(LEFTX,k+1));
+  if(k===5) return 'M'+POS[5][0]+' '+POS[5][1]+' Q668 92 '+POS[6][0]+' '+POS[6][1];
+  if(k<11) return bz(cr(SEAP,k-6));
+  if(k===11) return 'M'+POS[11][0]+' '+POS[11][1]+' Q1260 244 '+POS[12][0]+' '+POS[12][1];
+  return bz(cr(RIGHTX,3+(k-12)));
+}
+var W={built:false,g:-1,x:POS[0][0],y:POS[0][1],segs:[],anim:0};
+function wscale(){var s=$('#wsvg'); return s?s.getBoundingClientRect().width/WW:1;}
+function buildWorld(){
+  var far='',mid='',stars='';
+  for(var x=-600;x<=2400;x+=100){far+=' L'+x+' '+(120+60*Math.sin(x*.011)+30*Math.sin(x*.031)).toFixed(0);mid+=' L'+x+' '+(190+26*Math.sin(x*.02+1)).toFixed(0);}
+  for(var k=0;k<44;k++){stars+='<circle class="fgf" cx="'+((k*277)%1780)+'" cy="'+((k*53)%110+8)+'" r="'+(k%4?1.2:2)+'" opacity=".6"/>';}
+  var bed='M626 150 L700 190 L800 226 L900 252 L1000 270 L1100 280 L1160 274 L1160 320 L626 320Z';
+  var wave='M626 130 q15 -7 30 0'+Array(22).join(' t30 0');
+  var segs=POS.slice(1).map(function(p,k){return '<path class="trail seg" d="'+segD(k)+'"/>';}).join('');
+  var nodes=NODEREF.map(function(r,k){
+    var s=(r.level==='sea'?SEA:MAIN)[r.i], p=POS[k], sea=r.level==='sea', shape;
+    if(s.id==='toolbox') shape='<rect class="wd" x="-11" y="-14" width="22" height="14" rx="3"/><path class="wd" d="M-11 -14 Q0 -27 11 -14Z"/>';
+    else if(s.id==='contact') shape='<line class="wpole" x1="0" y1="0" x2="0" y2="-30"/><polygon class="wflag" points="0,-30 22,-24 0,-18"/><circle class="wc" r="5"/>';
+    else if(s.side) shape='<rect class="wd" x="-8" y="-8" width="16" height="16" transform="rotate(45)"/>';
+    else shape='<circle class="wc" r="9"/>';
+    var cls=sea?'wl':'wt';
+    return '<g class="wn" data-node="'+k+'" tabindex="0" role="button" transform="translate('+p[0]+' '+p[1]+')">'+shape+'<text class="'+cls+'" y="27"></text>'+(s.yr?'<text class="'+cls+' wy" y="42"></text>':'')+'</g>';
+  }).join('');
+  $('#world').innerHTML='<svg id="wsvg" viewBox="0 0 '+WW+' 300" width="'+Math.round(WW*WSH/300)+'" height="'+WSH+'" role="group" aria-label="Journey map">'
+   +'<defs><linearGradient id="sg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky2, var(--sky))"/><stop offset="1" style="stop-color:var(--sky)"/></linearGradient>'
+   +'<linearGradient id="wg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea1)"/><stop offset="1" style="stop-color:var(--sea2)"/></linearGradient></defs>'
+   +'<rect class="wsky" x="-700" y="0" width="3300" height="300"/>'
+   +'<g class="stars">'+stars+'</g><g class="sun"><circle class="a" cx="1500" cy="40" r="22" opacity=".85"/></g>'
+   +'<g id="far"><path class="mount" d="M-600 300'+far+' L2400 300Z"/></g>'
+   +'<path class="hill2" d="M-600 300'+mid+' L2400 300Z"/>'
+   +'<rect x="626" y="130" width="664" height="190" fill="url(#wg2)"/><path class="sand" d="'+bed+'"/><path class="wave" d="'+wave+'"/>'
+   +'<path class="terr" d="'+curveD(LEFTX)+' L626 320 L-40 320Z"/><path class="terr" d="'+curveD(RIGHTX)+' L1790 320 L1160 320Z"/>'
+   +segs+nodes+'<g id="mk"></g></svg>';
+  W.segs=Array.prototype.slice.call(document.querySelectorAll('#wsvg .seg'));
+  var wrap=$('#world'), far2=$('#far');
+  wrap.addEventListener('scroll',function(){far2.setAttribute('transform','translate('+(wrap.scrollLeft*.5/wscale()).toFixed(1)+' 0)');});
+  W.built=true;
+}
+function markerMarkup(){
+  var sea=state.level==='sea', o=sea?OUT.diver:OUT[cur().fit||'casual'], c=state.chr;
+  var inner=(accBack(c,o)+CHARS[c]+HEADS[c]+headAcc(c,o)+accFront(c,o)).replace(/ id="[^"]*"/g,'');
+  var fin='d="M-5 0 L5 0 L9 22 L-9 22Z"';
+  var fins=o.fins?'<path class="fin" transform="translate(-6 0)" '+fin+'/><path class="fin" transform="translate(6 0)" '+fin+'/>':'';
+  return '<g style="--shirt:'+o.shirt+';--pants:'+o.pants+'">'+inner+fins+'</g>';
+}
+function placeMarker(){
+  var mk=$('#mk'); if(!mk) return;
+  var sea=state.level==='sea', k=.34*(sea?1:cur().scale), y=sea?W.y+50*k:W.y;
+  mk.setAttribute('transform','translate('+W.x.toFixed(1)+' '+y.toFixed(1)+') scale('+k.toFixed(3)+') rotate('+(sea?80:0)+' 0 -50)');
+}
+function followCam(){var wrap=$('#world'); if(wrap) wrap.scrollLeft=W.x*wscale()-wrap.clientWidth/2;}
+function moveTo(g){
+  cancelAnimationFrame(W.anim);
+  if(W.g>=0&&W.anim_g!==undefined&&W.anim_g!==W.g){var q=POS[W.anim_g]; W.x=q[0]; W.y=q[1];}
+  var from=W.g; W.anim_g=g;
+  if(from<0||reduce||from===g){W.g=g; W.x=POS[g][0]; W.y=POS[g][1]; placeMarker(); followCam(); return;}
+  var dir=g>from?1:-1, steps=[], total=0, k;
+  for(k=from;k!==g;k+=dir){var seg=W.segs[dir>0?k:k-1], len=seg.getTotalLength(); steps.push({seg:seg,len:len,rev:dir<0}); total+=len;}
+  var dur=Math.min(1.7,Math.max(.6,total/480)), t0=performance.now(); W.g=g;
+  function step(now){
+    var p=Math.min(1,(now-t0)/(dur*1000)), e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2, d=e*total, i=0;
+    while(i<steps.length-1&&d>steps[i].len){d-=steps[i].len;i++;}
+    var st=steps[i], pt=st.seg.getPointAtLength(st.rev?st.len-d:d);
+    W.x=pt.x; W.y=pt.y; placeMarker(); followCam();
+    if(p<1) W.anim=requestAnimationFrame(step); else {W.x=POS[g][0]; W.y=POS[g][1]; placeMarker(); followCam();}
+  }
+  W.anim=requestAnimationFrame(step);
+}
+function gcur(){for(var k=0;k<NODEREF.length;k++) if(NODEREF[k].level===state.level&&NODEREF[k].i===state.i) return k; return 0;}
+function updateWorld(){
+  if(!W.built) buildWorld();
+  var g=gcur(), nodes=document.querySelectorAll('#wsvg .wn');
+  Array.prototype.forEach.call(nodes,function(n,k){
+    var r=NODEREF[k], s=(r.level==='sea'?SEA:MAIN)[r.i];
+    n.setAttribute('class','wn'+(k<g?' done':(k===g?' on':'')));
+    n.setAttribute('aria-label',L(s.t)+(k===g?' (current)':''));
+    var ts=n.querySelectorAll('text'); ts[0].textContent=L(s.short||s.t); if(ts[1]) ts[1].textContent=s.yr;
+  });
+  W.segs.forEach(function(sg,k){sg.setAttribute('class','trail seg'+(k>=5&&k<=11?' sea':'')+(k<g?' done':''));});
+  $('#mk').innerHTML=markerMarkup();
+  moveTo(g);
+}
+function jump(g){
+  var r=NODEREF[g];
+  if(r.level==='sea'){ if(state.level==='sea') seaGo(r.i,true); else enterSea(r.i,true); }
+  else { if(state.level==='sea') surface(r.i); else go(r.i,true); }
+}
+
+function B(cls,act,label){return '<button class="btn'+(cls?' '+cls:'')+'" type="button" data-act="'+act+'">'+label+'</button>';}
+function renderCard(){
+  var T=I[state.lang], s=cur(), sea=state.level==='sea', list=LIST(), n=list.length, d=s.d?s.d[state.lang]:[], i=state.i;
+  var meta=[s.role?L(s.role):'', s.when?L(s.when):''].filter(Boolean).join(' · ');
+  var kick=(s.yr?'<b class="yrb">'+s.yr+'</b> · ':'')+(sea?T.under+' · ':'')+(i===0&&!sea?T.where:(i+1)+' / '+n);
+  var html='<div class="kicker">'+kick+'</div><h2>'+L(s.t)+'</h2>';
+  if(meta) html+='<div class="meta">'+meta+'</div>';
+  html+='<p>'+L(s.p)+'</p>';
+  if(s.tech) html+='<div class="tags">'+s.tech.map(function(x){return '<span class="tag">'+x+'</span>';}).join('')+'</div>';
+  if(s.contact) html+='<p class="sel">'+LINKS.email+' · linkedin.com/in/borko-arsovic</p>';
+  if(d.length&&state.more) html+='<ul class="det">'+d.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+  html+='<div class="acts">';
+  if(!sea){
+    if(s.contact){
+      html+='<a class="btn pri" href="mailto:'+LINKS.email+'">'+T.email+'</a>'
+        +'<a class="btn" href="'+LINKS.linkedin+'" target="_blank" rel="noopener">'+T.linkedin+' ↗</a>'
+        +'<a class="btn" href="'+LINKS.github+'" target="_blank" rel="noopener">'+T.github+' ↗</a>'
+        +(LINKS.cv?'<a class="btn" data-cv="1" href="'+LINKS.cv+'" download="BorkoArsovic-CV.pdf" target="_blank" rel="noopener">'+T.cv+' ↓</a>':'')+B('','replay',T.replay);
+    } else if(i===CAREERI){
+      html+=B('pri','dive',T.dive+' ⤵')+B('','skipdive',T.skipDive)+B('','now',T.skipNow)+B('','contact',T.skipContact);
+    } else {
+      var showCareer=i<CAREERI&&CAREERI!==i+1;
+      if(showCareer) html+=B('pri','career',T.skipCareer+' ⏭');
+      html+=B(showCareer?'':'pri','next',T.next+' '+L(MAIN[i+1].t)+' →');
+      if(i<CAREERI) html+=B('','now',T.skipNow);
+      if(LASTMAIN>i+1) html+=B('','contact',T.skipContact);
+    }
+  } else {
+    var last=i===n-1;
+    if(!last) html+=B('pri','next',T.next+' '+L(SEA[i+1].t)+' →');
+    if(QCERRISI>i+1) html+=B('','now',T.skipNow);
+    html+=B(last?'pri':'','surface',T.surface+' ↑');
+    html+=B('','contact',T.skipContact);
+  }
+  if(d.length) html+=B('','more',state.more?T.less:T.more);
+  html+='</div>';
+  $('#card').innerHTML=html;
+}
+function renderScene(){
+  var sc=$('#scene'); sc.classList.remove('in'); sc.innerHTML=SCENES[cur().id];
+  void sc.getBoundingClientRect(); sc.classList.add('in');
+}
+function renderText(){
+  var T=I[state.lang]; $('#role').textContent=T.role; $('#hint').textContent=state.mode==='game'?T.hintGame:T.hint;
+  document.documentElement.lang=state.lang==='sr'?'sr':'en';
+  renderCtrls(); if(state.mode!=='game') updateWorld(); renderCard();
+}
+function applyStyle(){document.documentElement.setAttribute('data-style',state.style);}
+
+// ---------- events ----------
+document.addEventListener('click',function(e){
+  var cvA=e.target.closest&&e.target.closest('a[data-cv]');
+  if(cvA&&window.claude&&claude.use){
+    e.preventDefault();
+    fetch(cvA.getAttribute('href')).then(function(r){return r.arrayBuffer();}).then(function(buf){
+      return claude.use('downloads').then(function(d){ if(!d) throw 0; return d.save({filename:'BorkoArsovic-CV.pdf',data:buf}); });
+    }).catch(function(err){ if(err&&err.code==='declined') return; window.open(cvA.getAttribute('href'),'_blank'); });
+    return;
+  }
+  var wn=e.target.closest('.wn'); if(wn){jump(+wn.dataset.node);return;}
+  var t=e.target.closest('button'); if(!t) return;
+  if(t.dataset.g){
+    if(t.dataset.g==='mode'){setMode(t.dataset.v);return;}
+    state[t.dataset.g]=t.dataset.v; save();
+    if(t.dataset.g==='style'){applyStyle(); render(0); if(G.on){gPal();gResize();}}
+    if(t.dataset.g==='chr'){drawHero(); render(0); if(state.level==='sea') ensureLoop();}
+    renderText(); return;
+  }
+  if(t.dataset.go){ var k=+t.dataset.go; if(state.level==='sea') seaGo(k,true); else go(k,true); return; }
+  var a=t.dataset.act; if(!a) return;
+  if(a==='next') next();
+  else if(a==='career') go(CAREERI,true);
+  else if(a==='dive') diveIn(0);
+  else if(a==='skipdive') go(POOFI,false);
+  else if(a==='surface') surface(POOFI);
+  else if(a==='now') toNow();
+  else if(a==='contact') toContact();
+  else if(a==='replay') go(0,false);
+  else if(a==='more'){state.more=!state.more; renderCard();}
+});
+document.addEventListener('keydown',function(e){
+  if(e.target.closest&&e.target.closest('input,textarea,select')) return;
+  if(state.mode==='game'){
+    var kk=(e.key||'').toLowerCase();
+    if(['arrowup','arrowdown','arrowleft','arrowright',' '].indexOf(kk)>=0) e.preventDefault();
+    if(kk==='enter'&&!(e.target.closest&&e.target.closest('button,a'))){next();return;}
+    G.keys[kk]=true; return;
+  }
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('wn')){e.preventDefault();jump(+e.target.dataset.node);return;}
+  if(e.key==='ArrowRight') next();
+  if(e.key==='ArrowLeft') prev();
+});
+
+// ---------- GAME MODE: a top-down map you walk around with arrow keys, WASD, click or touch ----------
+var GM={
+ land:{w:1500,h:1000,st:[],path:[[150,900],[330,830],[500,740],[660,650],[800,560],[905,462],[960,520],[1080,580],[1260,555],[1380,430],[1380,250]]},
+ sea:{w:1300,h:900,st:[]}
+};
+[['birth',150,900,44],['kindergarten',330,830,94],['primary',500,740,124],['high',660,650,88],['uni',800,560,106],['career',905,462,80],
+ ['poof',1080,580,84],['sport',1260,555,56],['summary',1380,430,128],['contact',1380,250,122]].forEach(function(a){
+  GM.land.st.push({id:a[0],x:a[1],y:a[2],h:a[3],ref:{level:'main',i:idx(MAIN,a[0])}});});
+[['synechron',260,230,112],['prozone',540,320,60],['elemental',330,450,94],['puzzles',650,560,80],['qcerris',430,690,100],['ready2wash',640,790,116],['toolbox',860,780,42]].forEach(function(a){
+  GM.sea.st.push({id:a[0],x:a[1],y:a[2],h:a[3],ref:{level:'sea',i:idx(SEA,a[0])}});});
+var LAKE={cx:1060,cy:420,rx:150,ry:95}, DOCK={x0:884,x1:996,y0:434,y1:458}, EXIT={x:110,y:46,r:40};
+function inLake(x,y,pad){var a=(x-LAKE.cx)/(LAKE.rx+(pad||0)),b=(y-LAKE.cy)/(LAKE.ry+(pad||0));return a*a+b*b<1;}
+function onDock(x,y){return x>=DOCK.x0&&x<=DOCK.x1&&y>=DOCK.y0&&y<=DOCK.y1;}
+function segDist(px,py,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((px-a[0])*dx+(py-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(px-a[0]-t*dx,py-a[1]-t*dy);}
+var G={on:false,map:'land',x:150,y:930,ang:0,dir:'d',moving:false,anim:0,sc:0,keys:{},target:null,slide:null,fade:null,cam:{x:0,y:0},raf:0,last:0,pal:null,t:0,S:1,vw:640,vh:400,fs:11,frames:0,trees:[],weeds:[],fish:[],bub:[],coolExit:0};
+
+// scenery that never changes
+(function(){
+  var seed=7; function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+  var tries=0; while(G.trees.length<110&&tries++<2000){
+    var x=30+rnd()*1440,y=30+rnd()*940,ok=!inLake(x,y,40);
+    GM.land.st.forEach(function(s){if(Math.hypot(x-s.x,y-s.y)<110)ok=false;});
+    var P=GM.land.path; for(var i=0;i<P.length-1;i++) if(segDist(x,y,P[i],P[i+1])<46) ok=false;
+    if(ok) G.trees.push({x:x,y:y,s:.8+rnd()*.6});
+  }
+  for(var k=0;k<22;k++) G.weeds.push({x:40+rnd()*1220,y:150+rnd()*720,h:20+rnd()*26,p:rnd()*6});
+  for(var j=0;j<6;j++) G.fish.push({y:120+rnd()*640,v:(18+rnd()*28)*(j%2?1:-1),p:rnd()*1300,c:j%2});
+  for(var b=0;b<18;b++) G.bub.push({x:rnd()*1300,y:rnd()*900,r:2+rnd()*3,v:14+rnd()*22});
+})();
+
+// colours follow the active style
+function hexRGB(h){var m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec((h||'').trim());if(!m)return null;var s=m[1];if(s.length===3)s=s.replace(/./g,function(x){return x+x;});return [parseInt(s.slice(0,2),16),parseInt(s.slice(2,4),16),parseInt(s.slice(4,6),16)];}
+function shade(h,f){var c=hexRGB(h);if(!c)return h;var t=f<0?0:255,a=Math.abs(f);return 'rgb('+c.map(function(v){return Math.round(v+(t-v)*a);}).join(',')+')';}
+function gPal(){
+  var cs=getComputedStyle(document.documentElement), g=function(n){return cs.getPropertyValue(n).trim();};
+  G.pal={ground:g('--ground'),obj:g('--obj'),accent:g('--accent'),accent2:g('--accent2'),fg:g('--fg'),card:g('--card'),line:g('--line'),
+    sea1:g('--sea1'),sea2:g('--sea2'),sand:g('--sand'),sky:g('--sky'),skin:g('--skin'),hair:g('--hair'),on:g('--on'),font:g('--font-b')};
+  G.fs=state.style==='pixel'?15:11;
+}
+function gResize(){
+  var cv=G.cv; if(!cv) return;
+  var w=cv.clientWidth||640, dpr=Math.min(2,window.devicePixelRatio||1);
+  if(w<560){G.vw=400;G.vh=440;}else{G.vw=640;G.vh=400;}
+  cv.style.aspectRatio=G.vw+'/'+G.vh;
+  var cw=Math.round(w*dpr);
+  cv.width=cw; cv.height=Math.round(cw*G.vh/G.vw); G.S=cw/G.vw;
+  G.ctx.imageSmoothingEnabled=true;
+}
+
+// drawing helpers
+function R(c,x,y,w,h,f,l){c.fillStyle=f;c.fillRect(x,y,w,h);if(l){c.strokeStyle=l;c.lineWidth=2;c.strokeRect(x,y,w,h);}}
+function T3(c,a,b,d,f,l){c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineTo(d[0],d[1]);c.closePath();c.fillStyle=f;c.fill();if(l){c.strokeStyle=l;c.lineWidth=2;c.stroke();}}
+function C(c,x,y,r,f,l){c.beginPath();c.arc(x,y,r,0,6.2832);c.fillStyle=f;c.fill();if(l){c.strokeStyle=l;c.lineWidth=2;c.stroke();}}
+function E(c,x,y,rx,ry,f,l){c.beginPath();c.ellipse(x,y,rx,ry,0,0,6.2832);c.fillStyle=f;c.fill();if(l){c.strokeStyle=l;c.lineWidth=2;c.stroke();}}
+function Ln(c,x1,y1,x2,y2,col,w){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=col;c.lineWidth=w||2;c.lineCap='round';c.stroke();}
+function DB(c,P,x,y){R(c,x-16,y-18,32,18,P.accent2,P.fg);E(c,x,y,16,5,P.accent2,P.fg);E(c,x,y-18,16,5,P.card,P.fg);}
+function BR(c,P,x,y,w,h){R(c,x,y,w,h,P.card,P.fg);R(c,x,y,w,6,P.obj,P.fg);R(c,x+4,y+11,w*.5,3,P.accent);R(c,x+4,y+18,w*.7,3,P.accent2);}
+var SPR={
+ birth:function(c,P){R(c,-38,-30,76,30,P.card,P.fg);for(var i=0;i<6;i++)Ln(c,-30+i*12,-30,-30+i*12,0,P.fg,2);R(c,-38,-10,76,10,P.accent);C(c,0,-24,6,P.skin);},
+ kindergarten:function(c,P){R(c,-48,-44,96,44,P.obj,P.fg);T3(c,[-56,-44],[0,-84],[56,-44],P.accent,P.fg);R(c,-9,-26,18,26,P.accent2);R(c,-38,-32,16,14,P.card,P.fg);R(c,22,-32,16,14,P.card,P.fg);R(c,60,-16,16,16,P.accent);R(c,78,-16,16,16,P.accent2);R(c,69,-32,16,16,P.obj,P.fg);},
+ primary:function(c,P){R(c,-62,-52,124,52,P.obj,P.fg);T3(c,[-70,-52],[0,-92],[70,-52],P.accent,P.fg);R(c,-10,-30,20,30,P.accent2);R(c,-50,-38,22,18,P.card,P.fg);R(c,28,-38,22,18,P.card,P.fg);Ln(c,0,-92,0,-120,P.fg,2);T3(c,[0,-120],[24,-112],[0,-104],P.accent2);C(c,0,-66,8,P.card,P.fg);},
+ high:function(c,P){R(c,-64,-72,128,72,P.obj,P.fg);R(c,-70,-82,140,10,P.accent,P.fg);for(var i=0;i<4;i++){R(c,-52+i*28,-60,18,16,P.card,P.fg);R(c,-52+i*28,-36,18,16,P.card,P.fg);}R(c,-9,-24,18,24,P.accent2);},
+ uni:function(c,P){T3(c,[-72,-62],[0,-104],[72,-62],P.accent,P.fg);R(c,-72,-62,144,8,P.obj,P.fg);for(var i=0;i<5;i++)R(c,-58+i*28,-54,12,40,P.card,P.fg);R(c,-76,-14,152,7,P.obj,P.fg);R(c,-82,-7,164,7,P.obj,P.fg);},
+ career:function(c,P){R(c,-3,-50,6,50,'#8a6a46');R(c,-44,-80,88,32,P.card,P.fg);c.fillStyle=P.fg;c.font='700 14px '+P.font;c.textAlign='center';c.fillText('DIVE',0,-60);T3(c,[-7,-56],[7,-56],[0,-50],P.accent);},
+ poof:function(c,P){R(c,-30,-12,8,12,P.obj,P.fg);R(c,22,-12,8,12,P.obj,P.fg);BR(c,P,-46,-74,92,62);R(c,-38,-44,76,10,P.obj);C(c,50,-80,0,P.accent);T3(c,[50,-98],[55,-82],[50,-66],P.accent);T3(c,[50,-98],[45,-82],[50,-66],P.accent);T3(c,[34,-82],[50,-87],[66,-82],P.accent);},
+ sport:function(c,P){c.strokeStyle=P.accent;c.lineWidth=3;c.setLineDash([6,6]);c.beginPath();c.ellipse(0,-6,64,26,0,0,6.2832);c.stroke();c.setLineDash([]);
+  c.strokeStyle=P.fg;c.lineWidth=2.5;c.beginPath();c.arc(-24,-14,13,0,6.2832);c.stroke();c.beginPath();c.arc(20,-14,13,0,6.2832);c.stroke();
+  c.strokeStyle='#6f7d4f';c.lineWidth=3.5;c.beginPath();c.moveTo(-24,-14);c.lineTo(-6,-34);c.lineTo(14,-34);c.lineTo(20,-14);c.moveTo(-6,-34);c.lineTo(-2,-14);c.lineTo(14,-34);c.stroke();Ln(c,-10,-38,-2,-38,P.fg,3);Ln(c,14,-34,18,-42,P.fg,3);},
+ summary:function(c,P){T3(c,[-64,0],[0,-92],[64,0],P.obj,P.fg);T3(c,[-20,-62],[0,-92],[20,-62],P.card);Ln(c,0,-92,0,-124,P.fg,2.5);T3(c,[0,-124],[28,-115],[0,-106],P.accent);},
+ contact:function(c,P){Ln(c,0,0,0,-116,P.fg,4);T3(c,[2,-116],[50,-101],[2,-86],P.accent,P.fg);R(c,22,-30,42,28,P.card,P.fg);c.strokeStyle=P.fg;c.lineWidth=2;c.beginPath();c.moveTo(22,-30);c.lineTo(43,-14);c.lineTo(64,-30);c.stroke();},
+ synechron:function(c,P){R(c,-58,-62,34,62,P.obj,P.fg);R(c,-20,-92,38,92,P.obj,P.fg);R(c,22,-48,32,48,P.obj,P.fg);
+  for(var i=0;i<3;i++){R(c,-52,-54+i*18,8,9,P.card,P.fg);R(c,-36,-54+i*18,8,9,P.card,P.fg);}for(var j=0;j<4;j++){R(c,-14,-84+j*18,10,9,P.card,P.fg);R(c,2,-84+j*18,10,9,P.card,P.fg);}R(c,-62,-112,0,0,P.card);C(c,52,-8,0,P.accent);},
+ prozone:function(c,P){BR(c,P,-70,-56,44,40);BR(c,P,-22,-56,44,40);BR(c,P,26,-56,44,40);Ln(c,-26,-36,-22,-36,P.fg,2);Ln(c,22,-36,26,-36,P.fg,2);},
+ elemental:function(c,P){SPR.kindergarten(c,P);},
+ puzzles:function(c,P){R(c,-38,-76,36,36,P.accent,P.fg);C(c,-2,-58,6,P.accent,P.fg);R(c,2,-76,36,36,P.obj,P.fg);R(c,-38,-36,36,36,P.accent2,P.fg);C(c,-20,-38,6,P.accent2,P.fg);
+  c.strokeStyle=P.fg;c.lineWidth=2;c.setLineDash([5,5]);c.strokeRect(2,-36,36,36);c.setLineDash([]);},
+ ready2wash:function(c,P,t){R(c,-62,-92,14,92,P.obj,P.fg);R(c,48,-92,14,92,P.obj,P.fg);R(c,-68,-110,136,22,P.accent,P.fg);c.fillStyle=P.fg;c.font='700 12px '+P.font;c.textAlign='center';c.fillText('WASH',0,-94);
+  R(c,-44,-84,10,50,P.accent2,P.fg);R(c,34,-84,10,50,P.accent2,P.fg);
+  var w=Math.sin((t||0)*6)*3;R(c,-30+w,-72,12,40,P.card,P.fg);R(c,18-w,-72,12,40,P.card,P.fg);
+  R(c,-30,-26,60,16,P.accent,P.fg);R(c,-20,-38,40,13,P.card,P.fg);C(c,-18,-9,7,P.fg,P.card);C(c,18,-9,7,P.fg,P.card);
+  for(var i=0;i<4;i++){C(c,-26+i*17,-64+((((t||0)*40)+i*13)%46),2.5,P.card);}},
+ qcerris:function(c,P){for(var i=0;i<7;i++){var x=-54+i*18;C(c,x,-96,4,P.card,P.fg);Ln(c,x,-92,x,-80,P.fg,2);Ln(c,x-5,-87,x+5,-87,P.fg,2);}DB(c,P,-34,-34);DB(c,P,0,-34);DB(c,P,34,-34);DB(c,P,-17,-8);DB(c,P,17,-8);},
+ toolbox:function(c,P,t){R(c,-36,-26,72,26,P.obj,P.fg);c.beginPath();c.ellipse(0,-26,36,16,0,Math.PI,0);c.fillStyle=P.accent;c.fill();c.strokeStyle=P.fg;c.lineWidth=2;c.stroke();R(c,-6,-28,12,14,P.accent2,P.fg);
+  c.globalAlpha=.5+.5*Math.sin(t*4);T3(c,[0,-56],[4,-46],[-4,-46],P.card);T3(c,[0,-36],[4,-46],[-4,-46],P.card);c.globalAlpha=1;}
+};
+
+// the player, seen from above at an angle
+function drawPlayer(c,P){
+  var sea=G.map==='sea', st=cur(), o=OUT[sea?'diver':(st.fit||'casual')], k=G.sc, ch=state.chr;
+  c.save(); c.translate(G.x,G.y);
+  if(sea){
+    c.scale(1.25,1.25); c.rotate(G.ang);
+    var fl=G.moving?Math.sin(G.anim*14)*.4:Math.sin(G.t*3)*.12;
+    c.fillStyle='#ffd23f'; c.strokeStyle='#1b2433'; c.lineWidth=1.2;
+    [-1,1].forEach(function(s){c.beginPath();c.moveTo(-13,s*2.5);c.lineTo(-25,s*(5+fl*8));c.lineTo(-25,s*(10+fl*8));c.lineTo(-12,s*5);c.closePath();c.fill();c.stroke();});
+    E(c,0,0,13,6.5,o.shirt,'#1b2433'); R(c,-9,-4,9,8,'#98a4b6','#1b2433');
+    [-1,1].forEach(function(s){Ln(c,6,s*5,19,s*6.5,o.shirt,3.5);C(c,20,s*6.5,2.4,P.skin);});
+    C(c,15,0,6,P.skin,'#1b2433'); E(c,18,0,3,5,'rgba(191,232,255,.7)','#0b1a2b'); c.restore(); return;
+  }
+  c.scale(k,k); var d=G.dir, sw=G.moving?Math.sin(G.anim*12)*4:0, side=d==='l'||d==='r', fl=d==='l'?-1:1;
+  E(c,0,0,10,4,'rgba(0,0,0,.22)');
+  var hr=7*(1+(1-Math.min(1,k))*.55), hy=-35;
+  if(ch==='stick'){
+    Ln(c,0,-16,0,-30,P.fg,2.5); Ln(c,0,-16,-5+(side?sw:0),0,P.fg,2.5); Ln(c,0,-16,5-(side?sw:0),0,P.fg,2.5);
+    Ln(c,0,-27,-7,-17+sw*.3,P.fg,2.5); Ln(c,0,-27,7,-17-sw*.3,P.fg,2.5);
+    C(c,0,hy,hr,P.card,P.fg);
+  } else if(ch==='blob'){
+    E(c,-5,-3,5,3,o.pants); E(c,5,-3,5,3,o.pants); E(c,0,-19,12,17,o.shirt); E(c,-13,-18+sw*.3,3,6,o.shirt); E(c,13,-18-sw*.3,3,6,o.shirt);
+    if(d!=='u'){C(c,-4,-23,3.2,'#fff');C(c,4,-23,3.2,'#fff');C(c,-4+(side?fl:0),-23,1.5,'#14202e');C(c,4+(side?fl:0),-23,1.5,'#14202e');}
+  } else {
+    if(o.pack&&d==='u') R(c,-7,-31,14,15,P.accent,P.fg);
+    R(c,side?-3+sw*.9:-6,-14-(side?0:Math.max(0,sw)*.5),5,14,o.pants);R(c,side?-3-sw*.9:1,-14-(side?0:Math.max(0,-sw)*.5),5,14,o.pants);
+    R(c,-5,-3,6,3,'#1c1c22');R(c,0,-3,6,3,'#1c1c22');
+    R(c,-8,-31,16,18,o.shirt);R(c,-12,-30+sw*.3,4,13,o.shirt);R(c,8,-30-sw*.3,4,13,o.shirt);
+    if(o.pack&&d!=='u'){R(c,-5,-31,2,12,P.accent);R(c,3,-31,2,12,P.accent);}
+    if(ch==='block'){R(c,-hr,hy-hr,hr*2,hr*2,P.skin);R(c,-hr,hy-hr,hr*2,hr*.7,P.hair);}
+    else{C(c,0,hy,hr,P.skin);c.fillStyle=P.hair;c.beginPath();c.arc(0,hy,hr+.4,d==='u'?0:Math.PI,d==='u'?6.2832:6.2832);c.fill();if(d!=='u'){c.fillStyle=P.skin;c.fillRect(-hr,hy-hr*.15,hr*2,hr*1.2);}}
+    if(d!=='u'){var ex=side?fl*3.5:0;C(c,-3+ex,hy-.5,1.2,'#14202e');if(!side)C(c,3,hy-.5,1.2,'#14202e');
+      c.strokeStyle='#b0605a';c.lineWidth=1.1;c.beginPath();c.arc(ex*.6,hy+2,2.4,.2,2.9);c.stroke();}
+    if(o.helmet){c.fillStyle='#1b1b1f';c.beginPath();c.arc(0,hy-.5,hr+1.6,Math.PI,6.2832);c.fill();if(d!=='u')R(c,-hr*.9,hy-2.5,hr*1.8,3.4,'#101014');}
+  }
+  c.restore();
+}
+function drawStation(c,P,s){
+  c.save(); c.translate(s.x,s.y);
+  var on=state.level===s.ref.level&&state.i===s.ref.i;
+  if(on){c.strokeStyle=P.accent;c.lineWidth=3;c.globalAlpha=.55+.35*Math.sin(G.t*5);c.beginPath();c.ellipse(0,6,52,15,0,0,6.2832);c.stroke();c.globalAlpha=1;}
+  c.lineJoin='round'; SPR[s.id](c,P,G.t); c.restore();
+}
+function drawLabel(c,P,s){
+  var on=state.level===s.ref.level&&state.i===s.ref.i, st=(s.ref.level==='sea'?SEA:MAIN)[s.ref.i], txt=L(st.short||st.t).replace(' ▾','')+(st.yr?' · '+st.yr:'');
+  c.font='700 '+G.fs+'px '+P.font; c.textAlign='center'; var w=c.measureText(txt).width+12, x=s.x-w/2, y=s.y-s.h-24;
+  c.globalAlpha=on?1:.88; R(c,x,y,w,G.fs+8,on?P.accent:P.card,P.fg); c.globalAlpha=1;
+  c.fillStyle=on?P.on:P.fg; c.fillText(txt,s.x,y+G.fs+2);
+}
+function drawLand(c,P,m,now){
+  var cam=G.cam; c.fillStyle=P.ground; c.fillRect(cam.x-4,cam.y-4,G.vw+8,G.vh+8);
+  c.fillStyle='rgba(0,0,0,.05)'; for(var gx=Math.floor(cam.x/64)*64;gx<cam.x+704;gx+=64)for(var gy=Math.floor(cam.y/64)*64;gy<cam.y+464;gy+=64)if(((gx/64+gy/64)&1)===0)c.fillRect(gx,gy,64,64);
+  // trail
+  var p=m.path; c.lineCap='round'; c.lineJoin='round'; c.strokeStyle=shade(P.sand,-.18); c.lineWidth=34; c.beginPath(); c.moveTo(p[0][0],p[0][1]); for(var i=1;i<p.length;i++) c.lineTo(p[i][0],p[i][1]); c.stroke();
+  c.strokeStyle=P.sand; c.lineWidth=28; c.stroke();
+  // lake
+  c.beginPath(); c.ellipse(LAKE.cx,LAKE.cy,LAKE.rx+8,LAKE.ry+8,0,0,6.2832); c.fillStyle=shade(P.sand,.2); c.fill();
+  var gr=c.createLinearGradient(0,LAKE.cy-LAKE.ry,0,LAKE.cy+LAKE.ry); gr.addColorStop(0,P.sea1); gr.addColorStop(1,P.sea2);
+  c.beginPath(); c.ellipse(LAKE.cx,LAKE.cy,LAKE.rx,LAKE.ry,0,0,6.2832); c.fillStyle=gr; c.fill();
+  c.strokeStyle='rgba(255,255,255,.55)'; c.lineWidth=2; for(var w=0;w<7;w++){var wx=LAKE.cx-100+((w*53+now*12)%200),wy=LAKE.cy-50+w*18;c.beginPath();c.arc(wx,wy,8,3.6,5.8);c.stroke();}
+  R(c,DOCK.x0,DOCK.y0,DOCK.x1-DOCK.x0,DOCK.y1-DOCK.y0,'#a67c52','#5b4128'); for(var pl=DOCK.x0+14;pl<DOCK.x1;pl+=14) Ln(c,pl,DOCK.y0,pl,DOCK.y1,'#5b4128',1.5);
+  // trees
+  var cn=shade(P.ground,-.3), cn2=shade(P.ground,-.18);
+  G.trees.forEach(function(t){ if(t.x<cam.x-40||t.x>cam.x+680||t.y<cam.y-60||t.y>cam.y+460) return; c.save(); c.translate(t.x,t.y); c.scale(t.s,t.s); R(c,-3,-12,6,12,'#6b4a2f'); C(c,0,-26,15,cn); C(c,-4,-30,9,cn2); c.restore(); });
+}
+function drawSea(c,P,m,now){
+  var cam=G.cam, gr=c.createLinearGradient(0,0,0,m.h); gr.addColorStop(0,P.sea1); gr.addColorStop(1,P.sea2);
+  c.fillStyle=gr; c.fillRect(cam.x-4,cam.y-4,G.vw+8,G.vh+8);
+  c.fillStyle='rgba(255,255,255,.07)'; [[200,260],[560,320],[900,280]].forEach(function(r){c.beginPath();c.moveTo(r[0],0);c.lineTo(r[0]+70,0);c.lineTo(r[0]+r[1]+120,m.h*.7);c.lineTo(r[0]+r[1],m.h*.7);c.closePath();c.fill();});
+  // surface and the way back up
+  c.fillStyle='rgba(255,255,255,.28)'; c.fillRect(0,0,m.w,64);
+  c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=3; c.beginPath(); for(var x=0;x<=m.w;x+=20){var y=64+Math.sin(x*.05+now*2)*3; if(x===0)c.moveTo(x,y); else c.lineTo(x,y);} c.stroke();
+  C(c,EXIT.x,EXIT.y,EXIT.r*.7,'rgba(255,255,255,.35)','#fff'); c.fillStyle='#fff'; c.font='700 22px '+P.font; c.textAlign='center'; c.fillText('↑',EXIT.x,EXIT.y+8);
+  c.font='700 '+G.fs+'px '+P.font; c.fillText(L({en:'Surface',sr:'Površina'}),EXIT.x,EXIT.y+EXIT.r+10);
+  // sea floor
+  c.fillStyle=shade(P.sand,-.1); c.fillRect(0,m.h-70,m.w,70); m.st.forEach(function(s){E(c,s.x,s.y+4,70,16,'rgba(0,0,0,.14)');});
+  c.strokeStyle='#3fae7c'; c.lineWidth=4; c.lineCap='round';
+  G.weeds.forEach(function(w){c.beginPath();c.moveTo(w.x,w.y);c.quadraticCurveTo(w.x+Math.sin(now*1.6+w.p)*8,w.y-w.h/2,w.x+Math.sin(now*1.6+w.p+1)*10,w.y-w.h);c.stroke();});
+  G.fish.forEach(function(f){var x=((f.p+f.v*now)%1500+1500)%1500-100,dir=f.v>0?1:-1;c.save();c.translate(x,f.y+Math.sin(now+f.p)*8);c.scale(dir,1);E(c,0,0,11,5,f.c?P.accent2:P.accent);T3(c,[-9,0],[-19,-6],[-19,6],f.c?P.accent2:P.accent);C(c,5,-1,1.4,'#14202e');c.restore();});
+  c.strokeStyle='rgba(255,255,255,.75)'; c.lineWidth=1.6; G.bub.forEach(function(b){c.beginPath();c.arc(b.x,b.y,b.r,0,6.2832);c.stroke();});
+}
+
+// ---------- loop ----------
+function stationFor(level,i){var m=level==='sea'?GM.sea:GM.land;for(var k=0;k<m.st.length;k++)if(m.st[k].ref.i===i)return m.st[k];return m.st[0];}
+function setActive(level,i){if(state.level!==level||state.i!==i){state.level=level;state.i=i;state.more=true;renderText();SND.chime();}}
+function gSwitch(map,pos,ref){
+  SND.splash(map);
+  G.slide=null; G.target=null;
+  G.fade={t0:G.t,dur:.9,done:false,col:map==='sea'?'sea':'land',cb:function(){G.map=map;G.x=pos.x;G.y=pos.y;G.coolExit=1.5;if(ref)setActive(ref.level,ref.i);}};
+}
+function gNav(level,i,how){
+  var map=level==='sea'?'sea':'land', st=stationFor(level,i), px=st.x, py=st.y+32;
+  if(!G.on){setActive(level,i);return;}
+  if(G.map!==map){ gSwitch(map,{x:px,y:py},{level:level,i:i}); return; }
+  setActive(level,i);
+  var dist=Math.hypot(px-G.x,py-G.y);
+  if(dist>520){G.fade={t0:G.t,dur:.7,done:false,col:'land',cb:function(){G.x=px;G.y=py;G.target=null;}};G.slide=null;}
+  else G.slide={x0:G.x,y0:G.y,x1:px,y1:py,t0:G.t,dur:Math.max(.35,Math.min(1.3,dist/300))};
+}
+function blocked(x,y){var m=GM[G.map];if(x<26||y<26||x>m.w-26||y>m.h-26)return true;if(G.map==='land'&&inLake(x,y)&&!onDock(x,y))return true;return false;}
+function gUpdate(dt){
+  SND.tick(dt);
+  G.t+=dt; var m=GM[G.map], k=G.keys, c=G.cam;
+  if(G.fade){var p=(G.t-G.fade.t0)/G.fade.dur; if(p>=.5&&!G.fade.done){G.fade.done=true;G.fade.cb();} if(p>=1)G.fade=null;}
+  var vx=0,vy=0,spd=(G.map==='sea'?135:150)*(.55+.45*Math.min(1,G.sc));
+  G.moving=false;
+  if(G.slide){
+    var s=G.slide,p2=Math.min(1,(G.t-s.t0)/s.dur),e=p2<.5?2*p2*p2:1-Math.pow(-2*p2+2,2)/2, nx=s.x0+(s.x1-s.x0)*e, ny=s.y0+(s.y1-s.y0)*e;
+    vx=nx-G.x; vy=ny-G.y; G.x=nx; G.y=ny; G.moving=p2<1; if(p2>=1)G.slide=null;
+  } else if(!G.fade){
+    var ix=((k.arrowright||k.d||k.dpr)?1:0)-((k.arrowleft||k.a||k.dpl)?1:0), iy=((k.arrowdown||k.s||k.dpd)?1:0)-((k.arrowup||k.w||k.dpu)?1:0);
+    if(ix||iy){G.target=null;}
+    else if(G.target){var tx=G.target.x-G.x,ty=G.target.y-G.y,td=Math.hypot(tx,ty); if(td<5)G.target=null; else{ix=tx/td;iy=ty/td;}}
+    if(ix||iy){var l=Math.hypot(ix,iy);ix/=l;iy/=l;var nx2=G.x+ix*spd*dt,ny2=G.y+iy*spd*dt,mv=false;
+      if(!blocked(nx2,G.y)){G.x=nx2;mv=true;vx=ix;} if(!blocked(G.x,ny2)){G.y=ny2;mv=true;vy=iy;}
+      if(!mv&&G.target)G.target=null; G.moving=mv;}
+  }
+  if(G.moving||G.slide){ if(Math.abs(vx)>Math.abs(vy)*1.1)G.dir=vx>0?'r':'l'; else if(vy||vx)G.dir=vy>0?'d':'u';
+    if(G.map==='sea'&&(vx||vy)){var ta=Math.atan2(vy,vx),da=ta-G.ang;da=Math.atan2(Math.sin(da),Math.cos(da));G.ang+=da*Math.min(1,dt*10);} G.anim+=dt; }
+  else if(G.map==='sea'){G.ang+=Math.atan2(Math.sin(0-G.ang),Math.cos(0-G.ang))*Math.min(1,dt*1.5)*0;}
+  var tsc=G.map==='sea'?1:cur().scale; G.sc+=(tsc-G.sc)*Math.min(1,dt*3.5);
+  // triggers and the station you are standing at
+  if(!G.fade&&!G.slide){
+    if(G.map==='land'&&onDock(G.x,G.y)&&G.x>976){ gSwitch('sea',{x:150,y:160},{level:'sea',i:0}); }
+    if(G.map==='sea'){G.coolExit=Math.max(0,G.coolExit-dt); if(!G.coolExit&&Math.hypot(G.x-EXIT.x,G.y-EXIT.y)<EXIT.r*.8){ var ci=stationFor('main',CAREERI); gSwitch('land',{x:ci.x+34,y:ci.y+34},{level:'main',i:CAREERI}); }}
+    var best=null,bd=76; m.st.forEach(function(s){var d=Math.hypot(G.x-s.x,G.y-(s.y+8)); if(d<bd){bd=d;best=s;}});
+    if(best) setActive(best.ref.level,best.ref.i);
+  }
+  if(G.map==='sea'){ G.bub.forEach(function(b){b.y-=b.v*dt; if(b.y<70){b.y=GM.sea.h-20;b.x=Math.random()*GM.sea.w;}}); }
+  c.x+=(Math.max(0,Math.min(m.w-G.vw,G.x-G.vw/2))-c.x)*Math.min(1,dt*7); c.y+=(Math.max(0,Math.min(m.h-G.vh,G.y-G.vh/2-20))-c.y)*Math.min(1,dt*7);
+}
+function gDraw(){
+  var c=G.ctx, P=G.pal, m=GM[G.map]; if(!P) return;
+  c.setTransform(G.S,0,0,G.S,0,0); c.clearRect(0,0,G.vw,G.vh); c.save(); c.translate(-Math.round(G.cam.x),-Math.round(G.cam.y));
+  if(G.map==='land') drawLand(c,P,m,G.t); else drawSea(c,P,m,G.t);
+  var items=m.st.map(function(s){return {y:s.y,f:function(){drawStation(c,P,s);}};}); items.sort(function(a,b){return a.y-b.y;}).forEach(function(it){it.f();});
+  drawPlayer(c,P);
+  m.st.forEach(function(s){drawLabel(c,P,s);});
+  c.restore();
+  if(G.fade){var p=(G.t-G.fade.t0)/G.fade.dur,a=p<.5?p*2:(1-p)*2; c.globalAlpha=Math.max(0,Math.min(1,a)); c.fillStyle=G.fade.col==='sea'?P.sea1:P.sky; c.fillRect(0,0,G.vw,G.vh); c.globalAlpha=1;}
+}
+function gFrame(now){
+  G.raf=0; if(!G.on) return;
+  var dt=Math.min(.05,(now-G.last)/1000||0.016); G.last=now;
+  if(++G.frames%45===1) gPal();
+  gUpdate(dt); gDraw(); G.raf=requestAnimationFrame(gFrame);
+}
+function gStart(){
+  if(!G.cv){
+    G.cv=$('#cv'); G.ctx=G.cv.getContext('2d');
+    window.addEventListener('resize',gResize);
+    if(window.ResizeObserver) new ResizeObserver(gResize).observe(G.cv);
+    G.cv.addEventListener('pointerdown',function(e){
+      var r=G.cv.getBoundingClientRect(), lx=(e.clientX-r.left)/r.width*G.vw+G.cam.x, ly=(e.clientY-r.top)/r.height*G.vh+G.cam.y, m=GM[G.map], hit=null;
+      m.st.forEach(function(s){if(Math.abs(lx-s.x)<60&&ly>s.y-s.h-24&&ly<s.y+14)hit=s;});
+      if(hit){gNav(hit.ref.level,hit.ref.i,'tap');} else {G.target={x:lx,y:ly};G.slide=null;}
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.dpad button'),function(b){
+      var key='dp'+b.dataset.d; var off=function(){G.keys[key]=false;};
+      b.addEventListener('pointerdown',function(e){e.preventDefault();G.keys[key]=true;}); b.addEventListener('pointerup',off); b.addEventListener('pointerleave',off); b.addEventListener('pointercancel',off);
+    });
+  }
+  gResize(); var st=stationFor(state.level,state.i); G.map=state.level==='sea'?'sea':'land'; G.x=st.x; G.y=st.y+32; G.sc=0; G.fade=null; G.slide=null; G.target=null; G.dir='d';
+  G.cam.x=Math.max(0,Math.min(GM[G.map].w-G.vw,G.x-G.vw/2)); G.cam.y=Math.max(0,Math.min(GM[G.map].h-G.vh,G.y-G.vh/2-20));
+  G.on=true; gPal(); gResize(); G.last=performance.now(); if(!G.raf) G.raf=requestAnimationFrame(gFrame);
+}
+function gStop(){G.on=false; cancelAnimationFrame(G.raf); G.raf=0; G.keys={};}
+function setMode(m){
+  state.mode=m; document.body.setAttribute('data-mode',m); save();
+  if(m==='game'){ gStart(); renderText(); }
+  else { gStop(); if(state.level==='sea') enterSea(state.i,true); else go(state.i,true); }
+}
+window.addEventListener('keyup',function(e){delete G.keys[(e.key||'').toLowerCase()];});
+window.addEventListener('blur',function(){G.keys={};});
+
+
+// ---------- SOUND: tiny synthesized effects, no files. Off with the speaker button; remembered per browser. ----------
+var SND=(function(){
+  var ac=null, on=true, acc=0, master=null, foot=false;
+  try{ on=localStorage.getItem('borko-snd')!=='0'; }catch(e){}
+  function ctx(){ if(!on) return null; if(!ac){ try{ var A=window.AudioContext||window.webkitAudioContext; ac=new A(); master=ac.createGain(); master.gain.value=.5; master.connect(ac.destination);}catch(e){return null;} } if(ac.state==='suspended') ac.resume(); return ac; }
+  function noise(a,dur,freq,q,vol,type){
+    var n=Math.floor(a.sampleRate*dur), b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0);
+    for(var i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n);
+    var s=a.createBufferSource(); s.buffer=b; var f=a.createBiquadFilter(); f.type=type||'bandpass'; f.frequency.value=freq; f.Q.value=q;
+    var g=a.createGain(); g.gain.value=vol; s.connect(f); f.connect(g); g.connect(master); s.start();
+  }
+  function tone(a,freq,t0,dur,vol,type){
+    var o=a.createOscillator(), g=a.createGain(); o.type=type||'sine'; o.frequency.value=freq;
+    g.gain.setValueAtTime(0,a.currentTime+t0); g.gain.linearRampToValueAtTime(vol,a.currentTime+t0+.01); g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t0+dur);
+    o.connect(g); g.connect(master); o.start(a.currentTime+t0); o.stop(a.currentTime+t0+dur+.05);
+  }
+  var api={
+    tick:function(dt){
+      if(!on||!ac||!G.moving){acc=0;return;}
+      acc+=dt; var gap=G.map==='sea'?.62:.3;
+      if(acc>=gap){acc=0; var a=ctx(); if(!a)return;
+        if(G.map==='sea') api.blup(a,3); else api.step(a);}
+    },
+    step:function(a){ foot=!foot; noise(a,.07,foot?520:440,.5,.22,'lowpass'); },
+    blup:function(a,n){ for(var i=0;i<n;i++){ (function(k){
+        var t=a.currentTime+k*.13, o=a.createOscillator(), g=a.createGain(), base=260+Math.random()*120+k*40; o.type='sine';
+        o.frequency.setValueAtTime(base,t); o.frequency.exponentialRampToValueAtTime(base*2.3,t+.09);
+        g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.16,t+.012); g.gain.exponentialRampToValueAtTime(.0001,t+.12);
+        o.connect(g); g.connect(master); o.start(t); o.stop(t+.14); })(i); } },
+    chime:function(){ var a=ctx(); if(!a||!G.on)return; tone(a,660,0,.18,.07,'triangle'); tone(a,880,.09,.22,.07,'triangle'); },
+    splash:function(map){ var a=ctx(); if(!a)return; noise(a,.7,map==='sea'?700:1800,.6,.9,'lowpass'); if(map==='sea'){setTimeout(function(){api.blup(a,4);},250);} },
+    toggle:function(){ on=!on; try{localStorage.setItem('borko-snd',on?'1':'0');}catch(e){} if(on) api.chime(); api.paint(); },
+    paint:function(){ var b=document.getElementById('snd'); if(b) b.textContent=on?'\uD83D\uDD0A':'\uD83D\uDD07'; },
+    unlock:function(){ if(on) ctx(); }
+  };
+  return api;
+})();
+document.addEventListener('pointerdown',function(){SND.unlock();},{once:true});
+document.addEventListener('keydown',function(){SND.unlock();},{once:true});
+document.getElementById('snd').addEventListener('click',function(e){e.stopPropagation();SND.toggle();});
+SND.paint();
+load(); applyStyle(); buildSvg(); document.body.setAttribute('data-mode',state.mode);
+if(state.mode==='game'){ renderText(); gStart(); } else go(0,false);
+</script>
+
+</html>
